@@ -25,7 +25,7 @@ _S = dict(
 SCENES = {k: dict(dir="" if k == "teashop" else k, names=(a, b), amb=m) for k, (a, b, m) in _S.items()}
 # a script written for one of the 4 original settings can play in any of these compatible places
 GROUPS = {
-    "teashop": ["houseboat", "jetty", "canal", "sunset", "teashop", "thattukada", "busstop", "autostand", "juiceshop", "bakery", "park", "farm", "rubber", "ferry", "beach", "petrolpump", "fishmarket", "munnar", "homestay", "railway", "shop"],
+    "teashop": ["office", "shop", "mobileshop", "cafe", "bakery", "salon", "textile", "pharmacy", "hospital", "classroom", "gulfoffice", "gulfroom", "home", "hotellobby", "homestay", "foodcourt", "courier", "tailor", "akshaya", "teashop", "juiceshop"],   # Digital Kada: business-owner places
     "office": ["office", "cafe", "garage", "library", "hostel", "akshaya", "photocopy", "courier", "metro", "canteen", "classroom", "bank", "hotellobby", "foodcourt", "mobileshop", "pharmacy", "tailor", "textile", "salon", "gym", "handloom"],
     "home": ["home", "kitchen", "veranda", "balcony", "rooftop", "hospital", "weddinghall"],
     "gulf": ["gulf", "gulfroom", "gulfoffice", "mall", "airport"],

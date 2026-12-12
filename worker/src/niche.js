@@ -1,338 +1,320 @@
-// BlueShell Cruise niche data (owner-approved 11 Dec 2026). Everything account-specific lives here; index.js is the engine.
-// Rules (BLUESHELL.md): houseboat awareness for people planning an Alappuzha trip. Never prices, rates, packages, offers,
-// discounts or "free" anything (the guides are free information, never a free trip); never promises; never staff; never ask
-// people to check a boat's licence, registration, survey, insurance or classification; routes, AC hours, check-in / check-out,
-// cruising hours and menus vary, so we teach what to ask.
+// Digital Kada niche data (owner-approved 13 Dec 2026). Everything account-specific lives here; index.js is the engine.
+// Rules: useful tech education for Malayali business owners anywhere (Kerala, Gulf/NRI, rest of India) so they ask us to build.
+// Never prices, quotes, packages, offers, discounts or "free" (the guides are free information, never free work); never promised
+// results (orders, sales, ranking, leads, followers); never client stories; never name or blame other companies/freelancers.
+// Not offered: WhatsApp automation, AI chatbots, lead-capture systems, Sheets/Apps Script automation, AI voice bots, Google
+// Business Profile, local SEO, social media management, ads. No owner quick-call number: the bot only collects the person's number.
 
-export const BRAND = "blueshell_cruise";
-export const BRAND_NAME = "BlueShell Cruise";
-export const OWN_USERNAME = "blueshell_cruise";
-export const SHORT_ABOUT = "a houseboat team in Alappuzha (Alleppey), Kerala that helps people plan houseboat and shikara trips on the backwaters";
+export const BRAND = "digital.kada";
+export const BRAND_NAME = "Digital Kada";
+export const OWN_USERNAME = "digital.kada";
+export const SHORT_ABOUT = "a small tech team from Kerala that builds websites, online shops, PWAs, apps, custom software and Instagram automation for business owners";
 
-const ASK_END = ["Could you share a phone number so we can call you and suggest the right boat for your dates?",
+const ASK_END = ["Could you share a phone number so we can call you and understand your project?",
   "Would you prefer the call in Malayalam or English, and what time suits you best? (If you live outside India, please mention the country.)",
-  "Thank you! 🙏 We'll call you shortly."];
+  "Thank you! 🙏 We'll call you soon."];
 export const Q_END = ASK_END;
-const Q_TRIP = ["Which dates are you planning, and how flexible are they?", "How many people: adults, kids and elders?",
-  "Day cruise or overnight stay (or not sure yet)?", "Any occasion, or anything special you want on the trip?"];
-const VARIES = "Routes, cruising hours, AC hours, check-in and check-out times, menus, bedrooms and guest limits vary by boat, operator, season and day: never state them as fixed, tell people to ask and get it in writing on WhatsApp. Never a price, rate, package, discount, offer or 'free'. Never tell people to check licences, registration, surveys, insurance or classifications, and never name, blame or warn about any boat or operator.";
+const Q_PROJECT = ["What does your business do, and where is it?", "What do you want to build: a website, online shop, app, software or something else?",
+  "Do you have a website or app now, or is this new?", "When do you want it ready?"];
+const VARIES = "Cost, timeline, pages, features and results vary by project: never state them as fixed, never a price, quote, package, discount, offer or 'free', never promise results. Teach what DECIDES them and that we explain on a call.";
 const g = (opener, guide) => [opener, guide];
+const T = (label, noun, shift, about, facts, qs, next, kws) => ({ label, noun, shift, about, facts: facts + " " + VARIES, qs, next, kws });
 
-// "co" is the first topic (day cruise vs overnight). The engine uses "co" as its default topic.
-export const CO = { label: "DAY OR OVERNIGHT", noun: "your houseboat trip", shift: 0,
-  about: "helps people choose between a day cruise, an overnight stay and a short shikara ride on the Alappuzha backwaters",
-  facts: "A day cruise is a few hours on the water and back the same day; an overnight stay cruises in the day and then stops for the night, with people sleeping on board; a shikara is a short ride on a smaller boat. Alappuzha houseboats usually board at Finishing Point. " + VARIES,
-  qs: Q_TRIP, next: ["Help me plan", "Day or overnight?", "What to ask?"],
-  kws: { BOAT: g("Want our quick guide to pick between a day cruise, an overnight stay and a shikara ride?", "Here you go! Which trip suits you:\n\n🌤 Day cruise: a few hours on the water, back the same day. Good when time is short.\n🌙 Overnight: cruise in the day, the boat stops for the night and you sleep on board. Good for a calm stay and the morning backwaters.\n🛶 Shikara: a short ride on a smaller boat, good for canals or a quick visit.\n\nTimings and routes differ by boat, so ask before you book. When are you planning to come, and how many of you?"),
-    OVERNIGHT: g("Want the list of things to ask before you book an overnight houseboat?", "Here you go! Before you book an overnight stay, ask:\n\n🕑 Check-in and check-out times\n❄️ AC hours (often not all day: ask)\n🛏 Number of bedrooms and the guest limit\n🍽 Which meals are included\n🗺 Which areas the trip covers and where the boat stops for the night\n📲 Get it all in writing on WhatsApp\n\nWhen are you planning, and how many of you?") } };
+// "co" is the first topic (business websites). The engine uses "co" as its default topic.
+export const CO = T("WEBSITE", "your website", 0,
+  "helps business owners plan a website or landing page: what to decide first, who should own the domain and login, and what makes a site bring enquiries",
+  "A website is the business's own address online, working 24/7; domain and hosting are separate from the design; a good small-business site needs a clear 'what we do', contact/location, mobile-friendly layout, fast loading and an easy way to enquire. A landing page is one focused page for one campaign. The business should own the domain and the admin login.",
+  Q_PROJECT, ["Help me plan", "Website or landing page?", "What decides cost?"],
+  { WEBSITE: g("Want our guide on what to decide before building a website?", ""), LANDING: g("Want our landing page checklist?", "") });
 
 export const NEWT = {
-  honey: { label: "HONEYMOON", noun: "your honeymoon houseboat", shift: 6,
-    about: "helps couples plan a honeymoon or couple trip on a houseboat in Alappuzha",
-    facts: "Couples usually ask about a private boat for just the two of them, the bedroom, quiet stops and sunset on the water; decoration or a cake only if the operator offers it, so ask. " + VARIES,
-    qs: ["Which dates are you planning?", "Is it just the two of you, and day or overnight?", "Anything special you want: a surprise, decoration, a cake, quiet time?", "Is this a honeymoon or an anniversary?"],
-    next: ["Help me plan", "Private boat?", "Surprise ideas"],
-    kws: { HONEYMOON: g("Want our honeymoon houseboat checklist?", "Here you go! Honeymoon houseboat checklist:\n\n💑 Ask for a boat just for the two of you (not shared)\n🛏 Ask to see a recent video of the bedroom\n🌅 Ask what time you'll be on the water at sunset\n🎂 Want decoration or a cake? Ask what they can arrange and what you should bring\n❄️ Ask the AC hours\n📲 Get it all in writing on WhatsApp\n\nWhich dates are you planning?") } },
-  family: { label: "FAMILY TRIP", noun: "your family houseboat trip", shift: 12,
-    about: "helps families with kids and elders plan a safe, comfortable houseboat trip in Alappuzha",
-    facts: "Families should ask for life jackets for every person including children's sizes, keep children supervised near the edges and on the upper deck at all times, ask how elders board (steps, the gap between jetty and boat, help on boarding), have non-swimmers wear a life jacket on open decks, check toilet and bedroom access for elders, and ask for mild food for kids. " + VARIES,
-    qs: ["Which dates are you planning?", "How many adults, kids (with ages) and elders?", "Day cruise or overnight?", "Anyone who needs extra help boarding or a special diet?"],
-    next: ["Help me plan", "Safe with kids?", "Elders boarding?"],
-    kws: { FAMILY: g("Want our checklist for a houseboat trip with kids and elders?", "Here you go! Family houseboat checklist:\n\n🦺 Life jackets for everyone, including kids' sizes\n👀 Kids supervised near the edges and on the upper deck at all times\n👵 Ask how elders board: steps, gap from the jetty, someone to help\n🚻 Toilet and bedroom easy to reach for elders\n🍚 Ask for mild food for kids\n📲 Get the details in writing on WhatsApp\n\nHow many adults, kids and elders are coming?") } },
-  group: { label: "GROUP TRIP", noun: "your group trip", shift: 18,
-    about: "helps groups of friends plan a houseboat trip in Alappuzha",
-    facts: "Groups should ask how many people one boat can take (it differs by boat), whether two boats are needed, the bedroom count for overnight, music rules, and what happens if the group size changes. " + VARIES,
-    qs: ["Which dates are you planning?", "How many people in the group?", "Day cruise or overnight?", "Any plans on board: music, games, a celebration?"],
-    next: ["Help me plan", "One boat or two?", "Group checklist"],
-    kws: { GROUP: g("Want our group trip planner for a houseboat?", "Here you go! Group trip planner:\n\n👥 Ask how many people one boat takes (it differs by boat)\n🛥 Bigger gang? Ask if two boats are better\n🛏 Overnight: bedrooms and who sleeps where\n🎶 Ask the music rules on board\n🔁 Ask what happens if the group size changes\n📲 Get it in writing on WhatsApp\n\nHow many of you, and which dates?") } },
-  corp: { label: "TEAM OUTING", noun: "your team outing", shift: 24,
-    about: "helps companies plan team outings and offsites on houseboats in Alappuzha",
-    facts: "For a team outing decide day or overnight, headcount, food needs, any session or activity on board, one single contact person, invoice needs, the exact boarding point and a reporting time for everyone. " + VARIES,
-    qs: ["Which dates are you planning?", "How many people from the team?", "Day outing or overnight?", "Anything you need on board: a session, activities, an invoice for the company?"],
-    next: ["Help me plan", "Day or overnight?", "Team checklist"],
-    kws: { CORPORATE: g("Want our team outing planning list for a houseboat day?", "Here you go! Team outing planning list:\n\n📅 Day outing or overnight\n👥 Final headcount and food needs (veg / non-veg / special)\n🎤 Any session, games or activity on board\n🧾 Invoice details needed by the company\n📍 Exact boarding point and one reporting time for everyone\n☎️ One contact person on each side\n\nHow many people, and which dates?") } },
-  party: { label: "CELEBRATION", noun: "your celebration on a boat", shift: 30,
-    about: "helps people plan a birthday, anniversary, proposal or other celebration on a houseboat in Alappuzha",
-    facts: "For a celebration on a boat ask what the operator can arrange (decoration, cake, a surprise timing) and what you must bring yourself; keep it simple and safe on deck. " + VARIES,
-    qs: ["What's the occasion?", "Which date, and how many people?", "Day cruise or overnight?", "Is it a surprise for someone?"],
-    next: ["Help me plan", "Surprise ideas", "What to bring?"],
-    kws: { CELEBRATE: g("Want our ideas for celebrating on a houseboat?", "Here you go! Celebrating on a boat:\n\n🎂 Ask what they can arrange (decoration, cake) and what you should bring\n🌅 Time the surprise for sunset on the water\n📸 Plan who takes the photos\n🕯 Keep it safe on deck: no open flames near fabric, kids watched\n📲 Get the plan in writing on WhatsApp\n\nWhat's the occasion, and which date?") } },
-  season: { label: "WHEN TO GO", noun: "the best time for your trip", shift: 36,
-    about: "helps people pick the right month and day for a houseboat trip in Alappuzha, including monsoon and boat race days",
-    facts: "The Nehru Trophy Boat Race is usually held on the second Saturday of August on Punnamada Lake near Alappuzha (Kerala Tourism); the date can change in some years (2025: 30 August), so check the announced date. Monsoon months bring rain: never promise weather; tell people to check the IMD forecast (mausam.imd.gov.in) before the trip. Festival days, holidays and long weekends are busy: book early and ask whether timings or routes change that day. " + VARIES,
-    qs: ["Which month or dates are you thinking of?", "How many people?", "Day cruise or overnight?", "Do you want to see a boat race or festival, or a quiet trip?"],
-    next: ["Help me plan", "Monsoon trip?", "Boat race days"],
-    kws: { SEASON: g("Want our guide to choosing the month for your houseboat trip?", "Here you go! Choosing when to go:\n\n🌧 Monsoon: green and dramatic, with rain. Check the IMD forecast (mausam.imd.gov.in) before you travel\n🚣 Boat race: the Nehru Trophy is usually the second Saturday of August (check the announced date each year)\n📅 Holidays and long weekends are busy: book early\n🗺 Ask if timings or routes change on festival days\n\nWhich month are you thinking of?"),
-      MONSOON: g("Want our tips for a houseboat trip in the monsoon?", "Here you go! Monsoon trip tips:\n\n🌧 Check the IMD forecast (mausam.imd.gov.in) a day or two before\n☂️ Carry light rain gear and dry bags for phones\n🦺 Life jackets for everyone; extra care on wet decks\n🗺 Ask if the route or timing changes in heavy rain\n📲 Ask the cancellation rule for weather, in writing\n\nWhich dates are you planning?") } },
-  food: { label: "FOOD ON BOARD", noun: "food on your houseboat", shift: 42,
-    about: "helps people understand and ask about food on Alappuzha houseboats",
-    facts: "Kerala meals are commonly served on houseboats (rice, fish curry, vegetable dishes; karimeen, pearl spot fish, is a local favourite), but menus vary by boat: ask which meals are included, veg or non-veg, kids' food, any allergy or diet need, and whether a dish can be requested. Never promise a dish. " + VARIES,
-    qs: ["Which dates are you planning?", "How many people, and veg or non-veg?", "Day cruise or overnight?", "Any allergy, diet need or dish you'd love to try?"],
-    next: ["Help me plan", "Veg options?", "Kids' food"],
-    kws: { FOOD: g("Want the list of questions to ask about food on a houseboat?", "Here you go! Ask about food before you book:\n\n🍽 Which meals are included (breakfast, lunch, snacks, dinner)\n🥗 Veg, non-veg or both\n🐟 Can you request a local dish like karimeen (pearl spot)?\n👶 Mild food for kids\n⚠️ Any allergy or special diet\n📲 Get the menu in writing on WhatsApp (menus differ by boat)\n\nVeg or non-veg, and how many of you?") } },
-  route: { label: "ROUTES", noun: "your route", shift: 48,
-    about: "helps people know what to ask about the route before booking a houseboat in Alappuzha (routes are not fixed)",
-    facts: "Routes are not fixed: they depend on the boat, the trip length, water levels, the season and government rules on the day. Ask which areas the trip covers, the main lake (Vembanad) or narrow canals, where it stops for the night, and whether the route changes in monsoon or on boat race days. Never say the boat goes to a particular place. " + VARIES,
-    qs: ["Which dates are you planning?", "How many people?", "Day cruise or overnight?", "What do you want to see most: the big lake, village canals, sunset?"],
-    next: ["Help me plan", "Lake or canals?", "What to ask?"],
-    kws: { ROUTE: g("Want the questions to ask about the route before you book?", "Here you go! Ask about the route:\n\n🗺 Which areas will this trip cover?\n🌊 Main lake (Vembanad) or narrow village canals, or both?\n🌙 Overnight: where does the boat stop for the night?\n🌧 Does the route change in monsoon or on boat race days?\n📲 Get it in writing on WhatsApp\n\nRoutes differ by boat and day. What would you love to see most?") } },
-  check: { label: "BOOKING CHECKLIST", noun: "your booking", shift: 54,
-    about: "helps people book a houseboat with confidence by knowing what to ask before paying",
-    facts: "Before paying, ask: a recent video of the actual boat and its name (not just photos); what's included in writing on WhatsApp (meals, AC hours, cruising hours, check-in and check-out); bedrooms, maximum guests and the extra-person rule; the advance amount, how and to whom to pay, and a receipt; the cancellation and refund rule including weather; the exact boarding point and a contact person on the day; life jackets for everyone including kids' sizes. " + VARIES,
-    qs: ["Which dates are you planning?", "How many people?", "Day cruise or overnight?", "Have you booked a houseboat before?"],
-    next: ["Help me plan", "Full checklist", "Day or overnight?"],
-    kws: { CHECKLIST: g("Want our checklist of what to ask before you pay for a houseboat?", "Here you go! Before you pay, ask:\n\n🎥 A recent video of the actual boat and its name (not just photos)\n📝 What's included, in writing on WhatsApp: meals, AC hours, cruising hours, check-in and check-out\n🛏 Bedrooms, maximum guests, the extra-person rule\n💳 Advance amount, how and to whom you pay, and a receipt\n↩️ Cancellation and refund rule, including weather\n📍 Exact boarding point and a contact person on the day\n🦺 Life jackets for everyone, including kids' sizes\n\nWhen are you planning to come?") } },
-  shikara: { label: "SHIKARA RIDE", noun: "your shikara ride", shift: 60,
-    about: "helps people plan a short shikara ride on the Alappuzha backwaters",
-    facts: "Shikara rides are short rides on smaller boats, good when time is short or for canals. NEVER mention food or meals for shikara rides. Ask the ride duration options, which areas, the best time of day (morning or sunset), life jackets, and the boarding point. " + VARIES,
-    qs: ["Which date are you planning?", "How many people?", "How much time do you have for the ride?", "Morning or sunset?"],
-    next: ["Help me plan", "How long?", "Best time?"],
-    kws: { SHIKARA: g("Want our quick guide to a shikara ride?", "Here you go! Shikara ride guide:\n\n⏱ Ask the duration options and pick what fits your day\n🌅 Morning or sunset rides are the most popular\n🌿 Ask which canals or areas the ride covers\n🦺 Life jackets for everyone\n📍 Ask the exact boarding point\n\nHow much time do you have, and how many of you?") } },
-  school: { label: "SCHOOL / COLLEGE TRIP", noun: "your school or college trip", shift: 66,
-    about: "helps teachers and organisers plan safe school and college trips on the Alappuzha backwaters",
-    facts: "For a school or college trip: one teacher or organiser as the single contact, a headcount with ages, life jackets for every student, students supervised on deck at all times, the boarding point and timing, food needs, and permission letters as the institution requires. " + VARIES,
-    qs: ["Which date are you planning?", "How many students and staff, and what ages?", "Day trip, or a short ride?", "Any food needs or timings you must keep?"],
-    next: ["Help me plan", "Safety checklist", "Big groups?"],
-    kws: { TRIP: g("Want our checklist for a school or college boat trip?", "Here you go! School / college trip checklist:\n\n☎️ One organiser as the single contact\n🧾 Headcount with ages\n🦺 Life jackets for every student\n👀 Students supervised on deck at all times\n📍 Boarding point and a fixed reporting time\n🍱 Food needs\n📄 Permission letters as your institution requires\n\nHow many students, and which date?") } },
-  shoot: { label: "PHOTO / VIDEO SHOOT", noun: "your shoot", shift: 72,
-    about: "helps couples, creators and families plan photo and video shoots on the Alappuzha backwaters",
-    facts: "Golden hour light is early morning and before sunset. Ask the operator about shooting on board, outfit changes, and keeping the deck safe. Drones need permissions under India's drone rules: tell people to check before flying, never say it is allowed. " + VARIES,
-    qs: ["What kind of shoot: pre-wedding, content, family photos, brand?", "Which date, and how many people including the crew?", "Morning or sunset light?", "Do you plan to use a drone?"],
-    next: ["Help me plan", "Best light?", "Drone rules?"],
-    kws: { SHOOT: g("Want our planning tips for a shoot on the backwaters?", "Here you go! Shoot planning tips:\n\n🌅 Best light: early morning or before sunset\n👗 Ask where you can change outfits on board\n📸 Ask what's allowed for shooting on the boat\n🚁 Drone? Check India's drone permission rules before you fly\n🦺 Keep the deck safe: watch your step with gear\n📲 Get the plan in writing on WhatsApp\n\nWhat kind of shoot, and which date?") } },
-  plan: { label: "TRIP PLANNING", noun: "your Alappuzha trip", shift: 78,
-    about: "helps people plan their whole Alappuzha trip around a houseboat: getting there, timing and stays",
-    facts: "Alappuzha has a railway station; the nearest international airport is Cochin International Airport. Plan the arrival time before boarding, luggage, and whether to add a night in a stay before or after the boat. Never state travel times as fixed; traffic varies. " + VARIES,
-    qs: ["Which dates are you planning?", "Where are you coming from: airport, train, or driving?", "How many people?", "Day cruise or overnight, and any other places on your trip?"],
-    next: ["Help me plan", "Getting there", "Day or overnight?"],
-    kws: { PLAN: g("Want our trip planner for an Alappuzha houseboat trip?", "Here you go! Alappuzha trip planner:\n\n✈️ Flying in? Cochin International Airport is the nearest international airport\n🚆 By train: Alappuzha has a railway station\n🕑 Plan to arrive well before boarding time (ask the operator)\n🧳 Pack light: rooms on boats are compact\n🏨 Long trip? Think about a night in a stay before or after the boat\n\nWhere are you coming from, and which dates?") } },
+  shop: T("ONLINE SHOP", "your online shop", 3, "helps sellers start an online shop: products, UPI payments, delivery, and own site vs marketplace",
+    "An online shop needs product photos, stock, payment (UPI/cards through a payment gateway, which charges a fee per transaction and needs KYC), a delivery plan, a return policy and order notifications. Own site = own customers; marketplace = their traffic, their rules and commission.",
+    ["What do you sell, and how many products roughly?", "Do you sell online now (Instagram, WhatsApp, a marketplace)?", "Who will manage orders and delivery?", "When do you want to start?"],
+    ["Help me plan", "Own site or marketplace?", "Payments?"], { SHOP: g("Want our online shop starter guide?", "") }),
+  pwa: T("PWA", "your PWA", 6, "explains PWAs (websites that install like apps) and helps decide between a PWA and a native app",
+    "A PWA installs to the home screen from the browser, opens like an app, can work partly offline and send notifications (Android; iPhone supports install and, from iOS 16.4, web push for installed PWAs). No Play Store approval is needed and one build works on phone and computer. A native app may still be needed for heavy phone features.",
+    Q_PROJECT, ["Help me plan", "App or PWA?", "Works on iPhone?"], { PWA: g("Want our simple PWA guide?", "") }),
+  app: T("MOBILE APP", "your app", 9, "helps owners plan a mobile app: who will use it, store review, updates, and whether a PWA would do",
+    "Android apps go on Google Play (one-time developer registration), iPhone apps on the App Store (yearly Apple developer membership); both stores review apps. Apps need updates for new phone versions.",
+    Q_PROJECT, ["Help me plan", "Questions before an app", "App or PWA?"], { APP: g("Want our before-you-build-an-app checklist?", "") }),
+  soft: T("CUSTOM SOFTWARE", "your software", 12, "helps businesses move from Excel and paper to software built around how they work",
+    "Custom software / web apps are built around the business's own process (billing, stock, staff, jobs, orders). Start by writing the current process step by step, who uses it and which reports the owner needs. Ready-made tools are often enough for common needs; custom makes sense when the process is unique.",
+    ["What does your business do?", "What do you track today, and where (Excel, paper, an app)?", "How many people will use it?", "What's the biggest headache you want solved?"],
+    ["Help me plan", "Ready-made or custom?", "Where to start?"], { SOFTWARE: g("Want our custom software planning guide?", "") }),
+  uiux: T("UI/UX DESIGN", "your design", 15, "explains UI/UX design and why easy-to-use screens matter",
+    "UI is how screens look; UX is how easy it is to get the job done. Good UX: clear buttons, few steps, readable on small phones, works for older users. Designs are made and tested as clickable prototypes (e.g. Figma) before building, which is cheaper than changing code later.",
+    ["Is this for an app, a website or software?", "Is it new or a redesign?", "Who are your users?", "When do you need it?"],
+    ["Help me plan", "UI vs UX?", "Why a prototype?"], { DESIGN: g("Want our good design checklist?", "") }),
+  fix: T("WEBSITE FIX", "your website", 18, "helps owners check and fix an existing website: speed, mobile view, HTTPS, access and updates",
+    "Check speed on mobile data (Google PageSpeed Insights is a free check), mobile layout, HTTPS (the padlock), working contact buttons, correct details and backups. Old plugins/themes that are never updated are a common security risk. The business should own the domain and the admin login.",
+    ["What's your website address?", "What's going wrong (slow, broken on mobile, not updated, lost access)?", "Do you have the admin login and domain account?", "How soon do you need it fixed?"],
+    ["Check my site", "Lost access?", "Slow site?"], { FIX: g("Want our website health checklist?", "") }),
+  insta: T("INSTAGRAM AUTOMATION", "your Instagram automation", 21, "explains official Instagram automation: comment-to-DM, replies at night and daily reels",
+    "Instagram's official API (Meta) lets a professional account publish reels, reply to comments and reply to DMs automatically, e.g. 'comment a keyword, get a DM'. Automated DMs only go to people who messaged or commented first, within 24 hours of their last message. Unofficial follow/like bots break Instagram's rules and risk the account.",
+    ["What's your business and your Instagram handle?", "What do you want automated: replies, comment-to-DM, posting reels?", "Roughly how many DMs/comments do you get?", "When do you want to start?"],
+    ["Help me plan", "Is it safe?", "How does it work?"], { INSTA: g("Want our Instagram automation guide?", "") }),
+  book: T("BOOKING SYSTEM", "your booking system", 24, "helps clinics, salons, tuition centres and consultants take bookings online",
+    "Customers pick a free slot online, get a confirmation and a reminder; the business sees the day's bookings in one place. Decide slot length, staff calendars, cancellation rule and whether advance payment is taken.",
+    ["What's your business (clinic, salon, tuition...)?", "How do people book today?", "How many staff or rooms take bookings?", "When do you want it running?"],
+    ["Help me plan", "How it works", "Reminders?"], { BOOKING: g("Want our online booking guide?", "") }),
+  aic: T("AI CONTENT", "your AI content automation", 27, "explains AI content automation: ideas, captions and scheduling with rules the owner sets",
+    "AI can draft captions, scripts, post ideas and simple graphics, and a system can schedule and post them; a human sets the rules (what to say, what never to say) and checks quality. Without rules, content repeats or makes mistakes.",
+    ["What's your business?", "Where do you post now, and how often?", "What takes most of your time in content?", "When do you want to start?"],
+    ["Help me plan", "Is AI content safe?", "How much can be automated?"], { CONTENT: g("Want our AI content automation guide?", "") }),
+  crm: T("CRM", "your customer list system", 30, "helps businesses keep every enquiry and follow-up in one place",
+    "A CRM keeps every enquiry and customer with status (new, called, quoted, won, lost), follow-up dates and notes, so no lead is forgotten when staff change. Ready-made or a simple custom one.",
+    ["What's your business?", "Where do you keep enquiries now?", "How many people in sales?", "When do you want it?"],
+    ["Help me plan", "Ready-made or custom?", "What to track?"], { CRM: g("Want our customer list (CRM) guide?", "") }),
+  bill: T("BILLING", "your billing system", 33, "helps businesses send online invoices and payment links and track who has paid",
+    "Online invoices (with GST details where needed), UPI QR / payment links on WhatsApp or email, automatic receipts and a record of who paid. Payment gateways charge a fee per transaction and need business KYC.",
+    ["What's your business?", "How do you bill today?", "Roughly how many bills a month?", "When do you want it?"],
+    ["Help me plan", "Payment links?", "Who paid?"], { BILLING: g("Want our billing and payment link guide?", "") }),
+  dash: T("DASHBOARD", "your business dashboard", 36, "helps owners see daily business numbers on one phone screen, even from abroad",
+    "A dashboard shows the numbers the owner checks every day (sales, enquiries, stock, staff, branches), pulled automatically from where the data already lives, viewable on the phone from anywhere.",
+    ["What's your business, and how many branches?", "Where is your data now (billing software, Excel, an app)?", "Which numbers do you check daily?", "When do you want it?"],
+    ["Help me plan", "Which numbers?", "From abroad?"], { DASHBOARD: g("Want our business dashboard guide?", "") }),
+  qr: T("QR MENU", "your QR menu", 39, "helps restaurants and shops use QR menus and catalogues",
+    "A QR code on the table or counter opens the menu or product list on the customer's phone; items can be changed anytime without reprinting; it can link to ordering or WhatsApp.",
+    ["What's your business (restaurant, cafe, shop...)?", "How many items roughly?", "Do you want ordering from it, or just the menu?", "When do you want it?"],
+    ["Help me plan", "Ordering from QR?", "Change items?"], { MENU: g("Want our QR menu guide?", "") }),
+  care: T("DOMAIN & HOSTING", "your domain and hosting", 42, "explains domain, hosting, business email, backups and maintenance",
+    "The domain is the name (yourbusiness.com), hosting is where the site lives, business email uses your domain; all renew yearly or monthly. Keep the domain in the business's own name and email, note renewal dates, keep backups. Maintenance = updates, backups, fixes and small changes.",
+    ["What's your website address (if any)?", "What do you need: domain, hosting, business email or maintenance?", "Do you have access to your domain account?", "When do you need it?"],
+    ["Help me plan", "Business email?", "Renewals?"], { DOMAIN: g("Want our domain, hosting and email guide?", "") }),
 };
 
-export const REEL_SHARE = { co: 0.10, honey: 0.09, family: 0.09, group: 0.08, corp: 0.06, party: 0.07, season: 0.08, food: 0.08,
-  route: 0.06, check: 0.09, shikara: 0.05, school: 0.04, shoot: 0.04, plan: 0.07 };   // = factory/topics.py SHARE, sum 1.0
+export const REEL_SHARE = { co: 0.12, shop: 0.09, insta: 0.09, pwa: 0.06, app: 0.07, soft: 0.07, uiux: 0.06, fix: 0.07,
+  book: 0.07, aic: 0.05, crm: 0.05, bill: 0.05, dash: 0.04, qr: 0.05, care: 0.06 };   // = factory/topics.py SHARE, sum 1.0
 
-export const SOURCES = { season: "https://www.keralatourism.org", plan: "https://www.keralatourism.org" };
+export const SOURCES = {};
 
 export const TOPIC_WORDS = [
-  ["shikara", /shikk?ara|ഷിക്കാര|small\s*boat|canoe/i],
-  ["honey", /honey\s*moon|newly\s*married|couple|ഹണിമൂൺ/i],
-  ["party", /birthday|anniversary|propos|surprise|celebrat|baby\s*shower|reunion|ബർത്ത്ഡേ/i],
-  ["corp", /corporate|company\s*(trip|outing)|team\s*(outing|trip)|offsite|office\s*(trip|outing|staff)|employees/i],
-  ["school", /school|college|students?|teachers?|excursion|tour\s*group|സ്കൂൾ|കോളേജ്/i],
-  ["shoot", /shoot|photo\s*graph|pre-?\s*wedding|save\s*the\s*date|drone|reel\s*shoot|videograph/i],
-  ["season", /when\s*to\s*go|monsoon|rain|season|which\s*month|boat\s*race|nehru\s*trophy|onam|december|christmas|new\s*year|മഴ|വള്ളംകളി/i],
-  ["food", /food|meal|lunch|dinner|breakfast|karimeen|fish|veg|non-?\s*veg|menu|ഫുഡ്|ഭക്ഷണം/i],
-  ["route", /route|where\s*does\s*(it|the\s*boat)\s*go|vembanad|kuttanad|canal|lake|റൂട്ട്/i],
-  ["check", /checklist|cheat|scam|fake|booking\s*(tips|safe)|advance|refund|cancel/i],
-  ["plan", /trip\s*planning|airport|railway|train|station|how\s*to\s*reach|stay|hotel|resort|itinerary|kochi|cochin/i],
-  ["family", /family|kids|children|child|elders?|parents|grand\s*(ma|pa|mother|father)|ammoom|അമ്മൂമ്മ|കുട്ടി/i],
-  ["group", /friends|group|gang|bachelor|batch/i],
-  ["co", /house\s*boat|overnight|day\s*cruise|night\s*stay|cruise|boat|ഹൗസ്\s*ബോട്ട്|ബോട്ട്/i],
+  ["insta", /instagram|insta\b|reels?|comment\s*to\s*dm|auto\s*-?\s*(reply|dm)|ഇൻസ്റ്റ/i],
+  ["pwa", /\bpwa\b|progressive\s*web/i],
+  ["app", /\bapp\b|android|ios|iphone|play\s*store|app\s*store|ആപ്പ്/i],
+  ["shop", /online\s*shop|e-?\s*commerce|online\s*store|sell\s*online|ഷോപ്പ്/i],
+  ["book", /booking|appointment|slot|reservation|ബുക്കിംഗ്/i],
+  ["aic", /ai\s*content|content\s*automation|captions?|posts?\s*daily|ai\s*post/i],
+  ["crm", /\bcrm\b|follow\s*-?\s*up|leads?\s*(list|track)|enquir(y|ies)\s*(list|track)/i],
+  ["bill", /billing|invoice|payment\s*link|upi|gst\s*bill|receipt/i],
+  ["dash", /dashboard|reports?|analytics|branches/i],
+  ["qr", /qr|menu\s*card|digital\s*menu|catalogue|catalog/i],
+  ["care", /domain|hosting|business\s*email|renew|backup|maintenance|ഡൊമെയ്ൻ/i],
+  ["uiux", /ui|ux|design|figma|prototype|redesign/i],
+  ["fix", /slow|broken|not\s*working|hack|fix|https|padlock|lost\s*(access|login)/i],
+  ["soft", /software|excel|custom|erp|inventory|stock|web\s*app|സോഫ്റ്റ്‌വെയർ/i],
+  ["co", /website|landing\s*page|site|വെബ്സൈറ്റ്/i],
 ];
-export const TOPIC_MENU = ["Day or overnight", "Honeymoon", "Family trip", "Friends / group", "Team outing", "Celebration", "When to go", "Food on board", "Routes", "Booking checklist", "Shikara ride", "School / college", "Photo shoot"];   // Instagram allows max 13 quick replies; "plan" still reached by typing
-export const TOPIC_MENU_MAP = { "day or overnight": "co", honeymoon: "honey", "family trip": "family", "friends / group": "group", "team outing": "corp", celebration: "party", "when to go": "season", "food on board": "food", routes: "route", "booking checklist": "check", "shikara ride": "shikara", "school / college": "school", "photo shoot": "shoot", "trip planning": "plan" };
-export const TOPIC_LIST = "choosing a day cruise or overnight stay, honeymoon trips, family trips with kids and elders, friends and group trips, team outings, celebrations on a boat, when to go (monsoon, boat races, holidays), food on board, routes, what to ask before booking, shikara rides, school and college trips, photo and video shoots, and planning the whole Alappuzha trip";
+export const TOPIC_MENU = ["Website", "Online shop", "Instagram automation", "App / PWA", "Custom software", "UI/UX design", "Fix my website", "Booking system", "AI content", "CRM", "Billing & payments", "Dashboard", "QR menu"];   // max 13 quick replies; domain & hosting still reached by typing
+export const TOPIC_MENU_MAP = { website: "co", "online shop": "shop", "instagram automation": "insta", "app / pwa": "pwa", "custom software": "soft", "ui/ux design": "uiux", "fix my website": "fix", "booking system": "book", "ai content": "aic", crm: "crm", "billing & payments": "bill", dashboard: "dash", "qr menu": "qr", "domain & hosting": "care", "mobile app": "app" };
+export const TOPIC_LIST = "business websites and landing pages, online shops, PWAs and mobile apps, custom software, UI/UX design, fixing old or slow websites, Instagram automation, booking systems, AI content automation, CRM, billing and payment links, dashboards, QR menus, and domain/hosting/email";
 
-export const KW_ML = [[/ഹൗസ്\s*ബോട്ട്|ബോട്ട്/, "BOAT"], [/ഹണി\s*മൂൺ/, "HONEYMOON"], [/ഫാമിലി/, "FAMILY"], [/ഗ്രൂപ്പ്/, "GROUP"],
-  [/കോർപ്പറേറ്റ്/, "CORPORATE"], [/സീസൺ/, "SEASON"], [/മൺസൂൺ|മഴക്കാല/, "MONSOON"], [/ഫുഡ്/, "FOOD"], [/റൂട്ട്/, "ROUTE"],
-  [/ചെക്ക്\s*ലിസ്റ്റ്/, "CHECKLIST"], [/ഷിക്കാര/, "SHIKARA"], [/ട്രിപ്പ്/, "TRIP"], [/ഷൂട്ട്/, "SHOOT"], [/പ്ലാൻ/, "PLAN"],
-  [/over\s*-?\s*night/i, "OVERNIGHT"], [/check\s*-?\s*list/i, "CHECKLIST"], [/honey\s*-?\s*moon/i, "HONEYMOON"]];
-export const KW_NOFUZZ = new Set(["BOAT", "FOOD", "TRIP", "PLAN", "ROUTE", "GROUP", "SHOOT"]);
-export const KW_UPPER_IN_LONG = new Set(["BOAT", "OVERNIGHT", "HONEYMOON", "FAMILY", "GROUP", "CORPORATE", "CELEBRATE", "SEASON", "MONSOON", "FOOD", "ROUTE", "CHECKLIST", "SHIKARA", "TRIP", "SHOOT", "PLAN"]);
+export const KW_ML = [[/വെബ്\s*സൈറ്റ്/, "WEBSITE"], [/ഷോപ്പ്/, "SHOP"], [/ആപ്പ്/, "APP"], [/സോഫ്റ്റ്\s*‌?വെയർ/, "SOFTWARE"],
+  [/ഡിസൈൻ/, "DESIGN"], [/ഇൻസ്റ്റ/, "INSTA"], [/ബുക്കിംഗ്/, "BOOKING"], [/കണ്ടന്റ്/, "CONTENT"], [/ബില്ലിംഗ്/, "BILLING"],
+  [/ഡാഷ്\s*ബോർഡ്/, "DASHBOARD"], [/മെനു/, "MENU"], [/ഡൊമെയ്ൻ/, "DOMAIN"], [/ലാൻഡിംഗ്/, "LANDING"],
+  [/web\s*-?\s*site/i, "WEBSITE"], [/dash\s*-?\s*board/i, "DASHBOARD"]];
+export const KW_NOFUZZ = new Set(["APP", "PWA", "CRM", "FIX", "MENU", "SHOP"]);
+export const KW_UPPER_IN_LONG = new Set(["WEBSITE", "LANDING", "SHOP", "PWA", "APP", "SOFTWARE", "DESIGN", "FIX", "INSTA", "BOOKING", "CONTENT", "CRM", "BILLING", "DASHBOARD", "MENU", "DOMAIN"]);
 
-// 11 Dec (owner): every guide must be genuinely valuable — richer, practical versions (rules kept: no prices/offers/free,
-// nothing stated as fixed for every boat, no licence talk, no staff). Each stays under ~950 characters for one DM.
+// Guides sent by DM when someone comments a keyword. Genuinely useful (owner, 11 Dec), each under ~950 characters.
 export const GUIDE_OVERRIDE = {
-BOAT: `Here you go! Day cruise, overnight or shikara?
+WEBSITE: `Here you go! Before you build a website, decide:
 
-🌤 Day cruise: a few hours on the water, back the same day. Best when you have one day.
-🌙 Overnight: you cruise in the day, the boat stops for the night by the water, you sleep on board and wake up to the backwaters. The calmest way to see it.
-🛶 Shikara: a short ride on a small boat. It can enter narrow village canals where big boats can't go.
+🎯 The goal: calls, WhatsApp enquiries, bookings or sales? Build the site around that one action
+👥 Who your customer is and what they search for
+📄 Pages you really need (often: Home, Services, About, Contact)
+✍️ Who writes the text and gives photos (this delays most sites)
+🔑 The domain and admin login must be in YOUR name and email, not the developer's
+📱 Mobile first: most visitors come from phones
+⚡ It must open fast on mobile data
+🔄 Who updates it after launch
 
-💡 Simple rule: half a day free → day cruise or shikara. A full day + night → overnight. Many people do an overnight + a morning shikara.
-📲 Timings and routes differ by boat, so ask and get it on WhatsApp before you pay.
+💡 What decides the cost: number of pages, features (booking, shop, login), content work and ongoing support. We explain it on a call.
 
-When are you planning to come, and how many of you?`,
-OVERNIGHT: `Here you go! Overnight stay: what to know and ask
+What does your business do, and where is it?`,
+LANDING: `Here you go! Landing page checklist:
 
-⏰ Check-in and check-out times (ask; they differ)
-🌇 Boats usually stop cruising in the evening and stay still for the night, so the best views are in the daytime: board on time
-❄️ AC hours: often only at night, not all day. Ask
-🛏 Bedrooms, the guest limit and the extra-person rule
-🍽 Which meals are included
-🗺 Which areas you will see and where the boat stops for the night
+🎯 One page, one offer, one goal
+🪝 A headline that says the benefit in one line
+✅ 3 to 5 points on why to choose you
+📸 Real photos of your work or place
+🔘 ONE clear button (Call, WhatsApp or Book) repeated top and bottom
+❓ Answer the top 3 questions people ask you
+📱 Check it on a phone before running ads to it
+📊 Track how many people clicked the button
 
-🎒 Pack: ID proof for every adult, mosquito repellent, sunscreen, a light jacket for the AC, phone charger
-📲 Get it all in writing on WhatsApp
+💡 Website vs landing page: a website explains your whole business; a landing page sells one thing.
 
-When are you planning, and how many of you?`,
-HONEYMOON: `Here you go! Honeymoon houseboat guide
+What will your landing page be for?`,
+SHOP: `Here you go! Online shop starter guide:
 
-💑 Ask for a private boat just for you two (not shared with others)
-🛏 Ask for a recent video of the bedroom and bathroom
-🌅 Sunset on the water is the best moment: ask when you will be cruising at sunset
-🌙 Overnight gives you the quiet evening and the misty morning; a day cruise misses both
-🎂 Want decoration, a cake or flowers? Ask what they can arrange and what you should bring
-❄️ Ask the AC hours
-📸 Bring a small tripod for couple photos on the deck
+📸 Clear product photos on a plain background
+🏷 Name, size/variant and stock for every product
+💳 Payments: UPI and cards through a payment gateway (it takes a small fee per order and needs your business KYC)
+🚚 Delivery: who packs, which courier, delivery areas, delivery time
+↩️ A simple return/refund rule, written on the site
+🔔 Order alerts to your phone so no order is missed
+🧾 Bills and order records in one place
 
-📲 Get everything in writing on WhatsApp
+🤔 Own site or marketplace? Marketplace: their customers, their rules and commission. Own site: your customers and your brand. Many start with both.
 
-Which dates are you planning?`,
-FAMILY: `Here you go! Family houseboat guide
+What do you sell, and how many products roughly?`,
+PWA: `Here you go! PWA in simple words:
 
-🦺 Life jackets for everyone, including kids' sizes. Ask before you book
-👀 Kids always with an adult near the edges and on the upper deck
-👵 Elders: ask how boarding works (steps, the gap from the jetty) and ask for help
-🚻 A bedroom with an attached toilet is easier for elders at night
-🍚 Ask for mild, less spicy food for kids
-💊 Carry regular medicines, mosquito repellent and snacks for kids
-🌙 Overnight is restful for families: no driving, everyone together
+📱 A PWA is a website that installs on the phone like an app
+🏠 It sits on the home screen with your icon
+🚫 No Play Store / App Store approval needed
+💻 One build works on phones and computers
+📶 Can work partly offline and send notifications (Android; iPhone from iOS 16.4 for installed PWAs)
+🔄 Updates reach everyone instantly, no app update needed
 
-📲 Get the details in writing on WhatsApp
+🤔 PWA or app? If customers just need to see, order, book or check something, a PWA is usually enough. A full app makes sense for heavy phone features.
 
-How many adults, kids and elders are coming?`,
-GROUP: `Here you go! Friends / group trip guide
+What do you want your customers to do with it?`,
+APP: `Here you go! Before you build an app, ask:
 
-👥 Ask how many people one boat takes. It differs by boat
-🛥 Big group? Ask if one big boat or two boats side by side is better
-🛏 Overnight: count bedrooms and decide who sleeps where before you go
-🎶 Ask the rules for music and noise on board (night rules exist near villages)
-🍗 Agree the food: veg / non-veg count
-🔁 Ask what happens if the group size changes after booking
-👤 Choose one person to deal with the boat team
+👥 Who will install it, and why would they open it again?
+🎯 What's the ONE main job of the app?
+🤔 Could a website or PWA do the same job?
+🤖 Android, iPhone or both?
+🏪 Play Store needs a developer account; App Store needs an Apple developer membership; both review your app
+🔄 Apps need updates for new phone versions: plan who maintains it
+🔐 Where the app's data is stored and who owns it
 
-📲 Get it in writing on WhatsApp
+💡 What decides the cost: platforms, number of screens, logins, payments, admin panel and maintenance.
 
-How many of you, and which dates?`,
-CORPORATE: `Here you go! Team outing guide
+What's the app idea, and who is it for?`,
+SOFTWARE: `Here you go! Planning custom software:
 
-📅 Day outing (easier) or overnight (for bonding)
-👥 Final headcount + food needs: veg, non-veg, allergies
-🎤 Any talk, games or activity on board? Ask about space and a sound setup
-🧾 Tell them the invoice details your company needs, early
-📍 One boarding point and one reporting time for everyone
-🚌 Plan transport so everyone reaches together; boats can't wait long
-☎️ One contact person on each side
-🦺 Life jackets for all
+📝 Write your current process step by step (enquiry → order → bill → delivery...)
+👥 List who uses it: owner, staff, customers
+📊 List the reports you want every day/week
+🧩 Check if a ready-made tool already does 80% of it
+🛠 Go custom when your way of working is unique
+🔐 Data must belong to your business, with backups
+🚀 Start with the most painful part first, then add more
 
-📲 Get the plan in writing on WhatsApp
+💡 Moving from Excel makes sense when many people edit the same file, data gets lost, or reports take hours.
 
-How many people, and which dates?`,
-CELEBRATE: `Here you go! Celebrating on a boat
+What do you track today, and where?`,
+DESIGN: `Here you go! Good design checklist:
 
-🎂 Ask what they can arrange (decoration, cake, flowers) and what you should bring
-🌅 Plan the surprise for sunset on the water: the best light for photos
-📸 Decide who takes the photos and videos
-🎈 Bring small decorations that won't fly away in the wind
-🕯 Safety: no open flames near cloth or the roof; kids watched on deck
-🍰 Keep the cake cool: ask if there is a fridge on board
+👁 UI = how it looks. UX = how easy it is to finish the job
+👆 Big, clear buttons; one main action per screen
+🔢 Fewer steps to order, book or pay
+🔤 Text readable on a small phone
+👵 The "mother test": can someone non-technical use it without help?
+🎨 Same colours, fonts and layout on every screen
+🧪 Make a clickable prototype first (e.g. Figma) and test with real users: changing a design is easier than changing code
 
-📲 Get the plan in writing on WhatsApp
+Is this for an app, a website or software?`,
+FIX: `Here you go! Website health checklist:
 
-What's the occasion, and which date?`,
-SEASON: `Here you go! Best time to go
+⚡ Speed: test your link on Google PageSpeed Insights (free)
+📱 Mobile: open it on a phone; nothing should be cut or tiny
+🔒 HTTPS: is there a padlock next to your address?
+📞 Do the call, WhatsApp and form buttons actually work?
+📍 Are phone, address and timings correct?
+🔄 Are plugins/themes updated? Old ones are a common security risk
+💾 Is there a recent backup?
+🔑 Do YOU have the domain account and admin login?
 
-❄️ October to March: pleasant weather, the most popular time. Book early, especially for Christmas, New Year and long weekends
-☀️ April and May: hot in the afternoon, mornings and evenings are nicer
-🌧 June to September (monsoon): very green, fewer crowds, rain on and off. Check the IMD forecast (mausam.imd.gov.in)
-🚣 Nehru Trophy boat race: usually the second Saturday of August. Check the announced date; routes and timings can change that day
+If the developer has left and you don't have the login, recover access first.
 
-💡 Any season: early morning and sunset are the best hours on the water
+What's your website address, and what's going wrong?`,
+INSTA: `Here you go! Instagram automation guide:
 
-Which month are you thinking of?`,
-MONSOON: `Here you go! Monsoon trip guide
+💬 Comment-to-DM: people comment a keyword and get your guide or price list by DM automatically
+🌙 Night replies: the first reply goes instantly, even at 2 am
+🎬 Scheduled reels: posting runs on a schedule
+📋 Every DM can be saved as a lead for follow-up
+✅ Only Instagram's official system (Meta API) is safe
+⚠️ Instagram only allows automated DMs to people who messaged or commented first, within 24 hours
+🚫 Follow/like bots and unofficial tools break the rules and can get the account blocked
 
-🌿 Why go: fields and coconut palms are at their greenest, fewer crowds, rain on the lake is beautiful
-🌧 Check the IMD forecast (mausam.imd.gov.in) a day or two before
-☂️ Carry an umbrella, light quick-dry clothes, slippers and dry bags for phones
-🦺 Life jackets for everyone; decks get wet, walk slowly
-🗺 Ask if the route or timing changes in heavy rain
-↩️ Ask the cancellation rule for bad weather, in writing
-🦟 Carry mosquito repellent
+Need: a professional (business/creator) Instagram account.
 
-When are you planning to come?`,
-FOOD: `Here you go! Food on a houseboat
+What's your business, and what do you want automated?`,
+BOOKING: `Here you go! Online booking system guide:
 
-🍽 Ask which meals are included: breakfast, lunch, snacks, dinner
-🥗 Veg, non-veg or both: tell them the count
-🐟 Try the local favourites: karimeen (pearl spot fish), Kerala fish curry, appam with stew, kappa (tapioca)
-🦐 Prawns or crab? Ask if they can arrange it
-👶 Ask for mild food for kids and elders
-⚠️ Tell them any allergy or special diet early
-💧 Ask about drinking water on board
+📅 Customers see free slots and book themselves
+✅ Instant confirmation, and a reminder before the visit (fewer no-shows)
+👩‍⚕️ Separate calendars per doctor, staff or room
+🗂 Today's bookings on one screen
+⏱ Decide the slot length for each service
+↩️ Write a clear cancellation/reschedule rule
+💳 Decide if you take an advance payment
 
-📲 Get the menu in writing on WhatsApp (menus differ by boat)
+Works well for clinics, salons, tuition centres, consultants and homestays.
 
-Veg or non-veg, and how many of you?`,
-ROUTE: `Here you go! What you can see on the backwaters
+What's your business, and how do people book today?`,
+CONTENT: `Here you go! AI content automation guide:
 
-🌊 Vembanad lake: wide open water, big sky, great sunsets
-🌾 Kuttanad: paddy fields that lie below sea level, farmed behind mud walls. Unique to Kerala
-🏡 Village canals: houses, temples, churches and daily life right by the water
-🐦 Birds: kingfishers, herons and egrets, best in the early morning
+💡 AI drafts post ideas, captions and scripts from your topics
+🗓 A system can schedule and post them automatically
+📏 YOU set the rules: what to say, tone, words to avoid, claims never to make
+👀 Someone still checks quality now and then
+🔁 Without rules, AI repeats itself and can make mistakes
+📊 Track which posts bring enquiries, and make more of those
 
-🗺 Ask which of these your trip covers and where an overnight boat stops for the night
-🌧 Ask if the route changes in monsoon or on boat race days
+Good for busy owners who know their business but have no time to post daily.
 
-Routes differ by boat and day. What would you love to see most?`,
-CHECKLIST: `Here you go! Before you pay, ask:
+Where do you post now, and how often?`,
+CRM: `Here you go! Customer list (CRM) guide:
 
-🎥 A recent video of the actual boat and its name (not only photos)
-📝 What's included, in writing on WhatsApp: meals, AC hours, cruising hours, check-in and check-out
-🛏 Bedrooms, the guest limit and the extra-person rule
-💳 Advance amount, how and to whom you pay, and a receipt
-↩️ Cancellation and refund rule, including weather
-📍 The exact boarding point (Google Maps pin) and a contact number for the day
-🦺 Life jackets for everyone, including kids' sizes
-🪪 Which ID proof to carry for check-in
+📥 Every enquiry goes into one list: Instagram, calls, walk-ins
+🏷 Each has a status: New, Called, Quoted, Won, Lost
+📅 Every lead has a next follow-up date
+🔔 Reminders so no follow-up is forgotten
+👥 The whole team sees the same list
+🔐 When staff leave, customer history stays with the business
+📊 See which source brings the most customers
 
-When are you planning to come?`,
-SHIKARA: `Here you go! Shikara ride guide
+Start simple: even a basic list beats leads lost in phone chats.
 
-🛶 A shikara is a small, low boat: it goes into narrow canals that big houseboats can't enter
-⏱ Ask the duration options and pick what fits your day
-🌅 Early morning (birds, mist, calm water) or before sunset (golden light) are the best times
-🌿 Ask which canals or areas the ride covers
-📸 You sit close to the water: great for photos and videos
-🦺 Life jackets for everyone; keep phones in a pouch
-📍 Ask the exact boarding point
+Where do you keep enquiries today?`,
+BILLING: `Here you go! Billing and payment link guide:
 
-How much time do you have, and how many of you?`,
-TRIP: `Here you go! School / college trip guide
+🧾 Online invoices, with GST details where needed
+🔗 Payment links / UPI QR sent on WhatsApp or email
+✅ Receipts go automatically when someone pays
+📋 A list of who has paid and who hasn't
+🔔 Reminders for pending payments
+💳 Payment gateways take a small fee per transaction and need business KYC: ask before choosing one
 
-☎️ One organiser as the single contact with the boat team
-🧾 Headcount with ages, and the number of teachers
-🦺 Life jackets for every student, worn on deck
-👀 Students supervised on deck at all times; no one sits on the edge
-📍 One boarding point and a fixed reporting time
-🍱 Food: veg / non-veg count, allergies, drinking water
-🚻 Plan toilet breaks for big groups
-📄 Permission letters and ID as your institution requires
-📚 Learning idea: Kuttanad's below-sea-level farming is a great topic
+How do you bill today, and roughly how many bills a month?`,
+DASHBOARD: `Here you go! Business dashboard guide:
 
-How many students, and which date?`,
-SHOOT: `Here you go! Shoot planning guide
+📊 One phone screen with the numbers you check daily
+💰 Sales, enquiries, stock, expenses, branch-wise
+🌍 Check from anywhere, including from the Gulf
+🔄 Numbers come in automatically from your billing or records
+🚦 Highlights what needs attention (low stock, a branch behind)
+🔢 Start with 5 numbers you really look at
 
-🌅 Best light: just after sunrise and the hour before sunset; midday light is harsh
-🌫 Misty mornings look magical in winter months
-👗 Ask where you can change outfits on board
-📸 Ask what's allowed for shooting on the boat and on the deck
-🚁 Drone? Check India's drone permission rules (Digital Sky) before you fly
-🔋 Carry spare batteries and power banks
-🦺 Watch your step with gear; keep cameras strapped
-📲 Get the plan in writing on WhatsApp
+Where is your data today: billing software, Excel or an app?`,
+MENU: `Here you go! QR menu guide:
 
-What kind of shoot, and which date?`,
-PLAN: `Here you go! Alappuzha trip planner
+📱 Customers scan the QR on the table and see the menu on their phone
+✏️ Change items anytime: no reprinting
+📸 Add photos so people choose faster
+🛒 Optional: order from the menu, or a WhatsApp order button
+🌐 Can show Malayalam and English
+🖨 Print the QR big and clear, and test it before placing it
 
-✈️ Flying in: Cochin International Airport is the nearest, about 2 hours by road
-🚆 By train: Alappuzha has its own railway station, close to the boat area
-📍 Most houseboats board around Finishing Point; ask for the exact Google Maps pin
-🕑 Reach well before boarding time
-🎒 Pack: ID for every adult, light cotton clothes, sunscreen, mosquito repellent, a cap
-🏖 Extra day? Alappuzha beach and a morning shikara go well with a boat trip
-🏨 Long trip? Book a stay for the night before or after the boat
+Works for restaurants, cafes, bakeries and shops (as a QR catalogue).
 
-Where are you coming from, and which dates?`,
+What's your business, and roughly how many items?`,
+DOMAIN: `Here you go! Domain, hosting and email guide:
+
+🌐 Domain = your name online (yourbusiness.com); it renews every year
+🖥 Hosting = where your website lives
+📧 Business email = you@yourbusiness.com: looks trustworthy and stays with the business when staff change
+🔑 Keep the domain in YOUR name and email, not the developer's
+📅 Note renewal dates: a missed renewal takes the site and email down
+💾 Keep regular backups
+🛠 Maintenance = updates, fixes and small changes over time
+
+What do you need: domain, hosting, email or maintenance?`,
 };

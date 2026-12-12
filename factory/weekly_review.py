@@ -12,10 +12,10 @@ B = "https://digitalkada-autopilot.digitalkada.workers.dev"
 UA = {"User-Agent": "Mozilla/5.0 (rl-kerala-reels weekly)"}
 FLOOR, STEP = 0.01, 0.005
 
-CONVERSIONS_TARGET = 20   # BlueShell (owner, 11 Dec): at least 20 conversions (bookings marked Closed) a month, whole account
-LEADS_TARGET = 150         # owner 11 Dec: at least 5 leads a day (150/month), stretch 10 a day (300/month)
-LEADS_STRETCH = 300
-TARGET = 11                # leads a month per topic (150 / 14 topics)
+CONVERSIONS_TARGET = 10   # Digital Kada (owner, 13 Dec): at least 10 conversions (projects marked Closed) a month, whole account
+LEADS_TARGET = 120         # about 4 leads a day (120/month), stretch 8 a day (240/month)
+LEADS_STRETCH = 240
+TARGET = 8                 # leads a month per topic (120 / 15 topics)
 
 def target_check(posts, now):
     """month-to-date leads per topic vs TARGET, on pace for today's date; behind topics go to bank/PRIORITY.json so the writer

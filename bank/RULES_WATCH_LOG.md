@@ -1,1 +1,1 @@
-# RULES_WATCH_LOG (BlueShell)
+# RULES_WATCH_LOG.md (Digital Kada)

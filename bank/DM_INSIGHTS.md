@@ -1,1 +1,1 @@
-# DM_INSIGHTS (BlueShell)
+# DM_INSIGHTS.md (Digital Kada)

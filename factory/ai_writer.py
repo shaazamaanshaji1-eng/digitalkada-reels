@@ -18,26 +18,25 @@ CB = ROOT + "/factory/check_bank.py"
 PREFIX = dict(re.findall(r'"(\w+)": "(\w+)"', open(CB).read().split("PREFIX = {", 1)[1].split("}", 1)[0]))
 
 # 3D scenes: who speaks first (A) addresses the second by name, and back (same map the Claude writers used)
-SC = {"houseboat": ("ബൈജൂ", "ലക്ഷ്മീ"), "jetty": ("അജ്മലേ", "ഫാത്തിമാ"), "canal": ("സുനിലേ", "പ്രിയേ"), "sunset": ("ലിജോ", "രശ്മീ"), "ferry": ("ടോണീ", "മീരേ"), "beach": ("നിഖിലേ", "ദിവ്യേ"), "home": ("അരുണേ", "സ്നേഹേ"), "balcony": ("വിവേക്", "അമ്മൂ"),
-      "railway": ("ദിനേശേ", "ഷീബേ"), "hotellobby": ("ജെയ്സൺ", "നീതൂ"), "veranda": ("ബാലാ", "ശാന്തേ"), "kitchen": ("രാജേഷേ", "ബിന്ദൂ"),
-      "park": ("അനന്തു", "ഗായത്രീ"), "office": ("രാഹുലേ", "നേഹേ"), "classroom": ("ആദർശേ", "നിമ്മീ"), "weddinghall": ("ശരത്", "കാവ്യേ"), "homestay": ("ജോമോനേ", "ടീനേ")}   # BlueShell: travel and home scenes only
+SC = {"office": ("രാഹുലേ", "നേഹേ"), "home": ("അരുണേ", "സ്നേഹേ"), "shop": ("സുരേഷേ", "ബിനൂ"), "cafe": ("റോഷാ", "ആൽവിനേ"), "classroom": ("ആദർശേ", "നിമ്മീ"),
+      "hotellobby": ("ജെയ്സൺ", "നീതൂ"), "gulfoffice": ("ആസിഫേ", "ഷഹാനേ"), "teashop": ("വിഷ്ണൂ", "അനൂ"), "canteen": ("അമലേ", "ആതിരേ")}   # Digital Kada: business places (A says the first name to V, V the second to A)
 HDR = '''import importlib.util, os
 _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 '''
 
-RULES = """You write short Instagram reel scripts in natural, casual spoken Malayalam (as people in Kerala really talk) for @blueshell_cruise,
-a faceless page with houseboat and shikara trip tips for people planning a trip to the Alappuzha (Alleppey) backwaters. Each script is a 2-person conversation in a 3D scene.
-The content is informative awareness about houseboat trips, never an advert for any boat.
+RULES = """You write short Instagram reel scripts in natural, casual spoken Malayalam (as people in Kerala really talk) for @digital.kada,
+a faceless page with simple tech tips (websites, online shops, apps, software, automation) for Malayali business owners in Kerala and abroad. Each script is a 2-person conversation in a 3D scene.
+The content is useful tech awareness for business owners, never an advert.
 HARD RULES (a script that breaks any of them is thrown away):
 - Facts ONLY from the FACTS block. If unsure, leave it out. Never invent numbers, dates, distances, durations, routes or names of places.
-- Never state a price, rate, package, discount, offer, deal or anything "free". Never promise availability, weather, a route, a dish, a view or any result.
-- Routes, cruising hours, AC hours, check-in and check-out times, menus, bedrooms and guest limits VARY by boat and day: never state them as fixed; teach what to ASK and to get it in writing on WhatsApp.
-- NEVER mention licences, registration, surveys, insurance or classifications of boats, never tell people to check them, and never name, blame or warn about any boat or operator.
-- NEVER mention or feature staff, crew or employees. Safety is only: life jackets for everyone (kids' sizes too), kids supervised near edges and on the upper deck, non-swimmers in life jackets, how elders board.
-- Shikara scripts never mention food or meals. Each script stands alone: never tease a next episode.
-- Value first, no selling: never say book now, our boat, hire us, offer, package, discount, limited time.
+- Never state a price, rate, package, discount, offer, deal or anything "free". Never promise results (sales, orders, leads, followers, Google ranking) or a fixed timeline.
+- Cost, timelines and features VARY by project: never state them as fixed; teach what DECIDES them and what to ask.
+- Never name, blame or compare any company, agency, freelancer or tool vendor (Instagram, Google, Play Store as platforms are fine). Never tell client stories. NEVER mention or feature staff.
+- Topics we do NOT cover: WhatsApp automation, AI chatbots, lead-capture systems, Google Sheets automation, AI voice bots, Google Business Profile, local SEO, social media management, ads.
+- Each script stands alone: never tease a next episode.
+- Value first, no selling: never say book now, our team will build, hire us, offer, package, discount, limited time.
 - Plain words: the first time an abbreviation or scheme name appears, explain it in a few plain words (GLOSSARY block).
 - Malayalam script for the dialogue and hook. English words must be written in Malayalam letters (ബിസിനസ്, ഗിറ്റ്ഹബ്), with no exceptions (write എസി for AC).
 - NEVER use the words "വില", "ഫീസ്", "ചാർജ്", "റേറ്റ്", "ഓഫർ", "പാക്കേജ്", "ഫ്രീ", "price", "fee", "rate", "offer", "package", "free", "cost", "charge" anywhere; just leave money out,
@@ -175,7 +174,7 @@ def render(t, sc, i):
     return sid, (f"duo({sid!r}, {seg!r}, {random.choice('AB')!r}, {scene!r}, {sc['hook'].strip()!r}, {lines!r},\n {sc['end'].strip()!r}, {cta}, theme={theme!r},\n"
                  f" cap_ml={sc['cap_ml'].strip()!r},\n cap_en={sc['cap_en'].strip()!r},\n cap_mg={sc['cap_mg'].strip()!r})\n\n")
 
-TOON_RULES = """You continue a numbered 2D cartoon story series for the Instagram account @blueshell_cruise (Malayalam, houseboat trip tips for the Alappuzha backwaters).
+TOON_RULES = """You continue a numbered 2D cartoon story series for the Instagram account @digital.kada (Malayalam, simple tech tips for business owners).
 Same characters every episode: a hero (A), a wise elder mentor (B) who gives the lesson, sometimes a friend (C). Each episode teaches ONE point from the FACTS block,
 continues naturally from the previous episode's "next" teaser, and stands on its own (no teaser for a next episode).
 """ + RULES.split("HARD RULES", 1)[1].split("- SHORT:", 1)[0] + """- hook: at most 7 words, max 3 short lines (use \\n), a quote or the painful moment.
@@ -245,13 +244,13 @@ def toon_due(t):
     return len(left) < 6
 
 # ---------------- desk reels (10 Dec): 2D, two humans at a desk (factory/desk.py), about 1 in 5 reel scripts
-DESK_RULES = """You write one kind of Instagram reel for @blueshell_cruise (people planning a houseboat trip in Alappuzha):
+DESK_RULES = """You write one kind of Instagram reel for @digital.kada (business owners who need a website, app or software):
 a 30-50 second flat 2D cartoon where TWO ORDINARY PEOPLE sit side by side at a desk. W is worried. K is a calm friend who knows the subject
-(a friend from Alappuzha, a cousin who has done many houseboat trips, a travel-savvy colleague).
+(a friend who builds websites, a cousin who works in IT, a tech-savvy colleague).
 Both are HUMANS: never a robot, an AI, a mascot or an animal, and never mention AI. The factory picks the two people and draws their names, so
 NEVER write W's or K's name, and NEVER use address words like ചേട്ടാ, ചേച്ചീ, ഇക്കാ, ഇത്താ, മോനേ, മോളേ, സാറേ, മാഡം, ഡാ, അളിയാ (their gender is not known). Use നീ / നിനക്ക്.
 STORY PATTERN (follow it):
- 1. W opens with a direct, scary, relatable question to K, e.g. "സത്യം പറ, ... ട്രിപ്പ് പൊളിയുമോ?" (shot "wide").
+ 1. W opens with a direct, scary, relatable question to K, e.g. "സത്യം പറ, ... ബിസിനസ് പോകുമോ?" (shot "wide").
  2. K answers with a short twist ("ഇല്ല. പക്ഷേ ... നീ തന്നെ ..."), shot "react:shock" or "react:mouth" (W's face reacting).
  3. W pushes back in one short line (shot "close").
  4-5. K tells what the EXAMPLE PERSON (name given below, third person; use the right pronoun അവൻ / അവൾ) did right, in 1-2 lines with "panel:<pic>" shots.

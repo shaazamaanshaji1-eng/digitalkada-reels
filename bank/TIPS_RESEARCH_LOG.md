@@ -1,1 +1,1 @@
-# TIPS_RESEARCH_LOG (BlueShell)
+# TIPS_RESEARCH_LOG.md (Digital Kada)

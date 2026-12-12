@@ -1,1 +1,1 @@
-# NEWS_LOG (BlueShell)
+# NEWS_LOG.md (Digital Kada)

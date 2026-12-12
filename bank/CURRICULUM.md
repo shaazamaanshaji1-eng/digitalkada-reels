@@ -1,15 +1,16 @@
 # Coverage map per topic (write angles in order; tick when covered)
-co: day vs overnight vs shikara; what an overnight includes; AC hours; check-in / check-out; first-timer mistakes; short visits
-honey: private boat; bedroom video; sunset timing; surprises; quiet stops; anniversary trips
-family: life jackets (kids' sizes); supervision on decks; elders boarding; toilets / bedrooms for elders; kids' food; non-swimmers
-group: people per boat; one or two boats; bedrooms; music rules; group size changes; splitting plans
-corp: day vs overnight; headcount; food counts; sessions / activities; invoice needs; boarding point and reporting time
-party: what can be arranged; what to bring; sunset surprise; photos; safety on deck
-season: monsoon (forecast, rain gear, cancellation rule); boat race days (announced dates); holidays and long weekends
-food: meals included; veg / non-veg; local dishes on request; kids' food; allergies; menu in writing
-route: routes vary; lake vs canals; night stop; monsoon / race-day changes; what you want to see
-check: actual boat video; inclusions in writing; guests and bedrooms; advance + receipt; cancellation; boarding point + contact; life jackets
-shikara: duration options; areas; morning or sunset; life jackets; boarding point (never food)
-school: single contact; headcount with ages; life jackets; supervision; timing; permission letters
-shoot: golden hour; outfit changes; what's allowed on board; drone rules; deck safety
-plan: airport / train; arrival before boarding; luggage; stays before / after; multi-day Kerala trips
+co: website vs Instagram page; 5 decisions before building; who owns the domain and login; what decides cost; landing page vs full site; no enquiries from the site
+shop: what an online shop needs; own site vs marketplace; payment gateway basics; delivery planning; home bakers / boutiques
+pwa: what a PWA is; install without Play Store; app or PWA; iPhone support
+app: will customers install it; questions before an app; Play Store / App Store review; updates
+soft: from Excel to software; ready-made vs custom; write the process first; data stays with the business
+uiux: UI vs UX; the "mother test"; prototype before code; readable on small phones
+fix: slow site check; mobile view; HTTPS padlock; developer left / login; updates and backups
+insta: comment-to-DM; official API vs bots; night replies; daily reels without time; bot risks
+book: phone bookings; clinic appointments; reminders; salon / tuition slots
+aic: AI drafts + human rules; daily posting; what goes wrong without rules
+crm: forgotten follow-ups; leads in Excel; team leads in one place
+bill: payment links; who paid; online GST invoices; gateway fees
+dash: owner abroad; all branches on one screen; 5 daily numbers
+qr: no reprinting menus; QR to order; QR catalogue
+care: domain renewal; business email; backups; domain in whose name

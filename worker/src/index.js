@@ -175,7 +175,7 @@ async function shoutPost(env) {   // daily 12:47: post the oldest queued shout-o
   if (!names.length) { queue.shift(); await kvPut(env, "shout_queue", queue); return; }
   const cols = names.length > 10 ? 2 : 1;
   const tags = names.map((u, i) => ({ username: u, x: cols === 1 ? 0.5 : (i % 2 ? 0.72 : 0.28), y: Math.min(0.9, 0.36 + (cols === 1 ? i : Math.floor(i / 2)) * 0.055) }));
-  const head = q.kind === "top" ? "Thank you to our top supporters this month 🏆" : "Welcome aboard the BlueShell family 🙏 Thank you for following!";
+  const head = q.kind === "top" ? "Thank you to our top supporters this month 🏆" : "Welcome to the Digital Kada family 🙏 Thank you for following!";
   const cap = `${head}\n\n${names.map(u => "@" + u).join(" ")}\n\n${SHOUT_CTA}`;
   const c = await graph(env, `${env.IG_USER_ID}/media`, { image_url: `${env.LIB_BASE}/${img.image}`, caption: cap, user_tags: JSON.stringify(tags) });
   await waitReady(env, c.id); const pub = await graph(env, `${env.IG_USER_ID}/media_publish`, { creation_id: c.id });
@@ -477,9 +477,9 @@ async function optimise(env) {
 
 // ---------------- DM bot ----------------
 const RULES_COMMON = `Rules: Reply in the language given in the Language line at the end (simple and friendly), short, max 3 sentences. Write like the ${BRAND_NAME} team (${SHORT_ABOUT}); do not introduce yourself as an assistant, AI or bot and do not mention automation. If the user directly asks whether this is a bot or a real person, do not claim to be human: say these chats give quick answers and someone from the team will call them personally.
-NEVER state any price, rate, package, discount, offer or "free" trip, and never promise availability, weather, a route, a dish or anything else. VALUE FIRST, NO SELLING: lead with something genuinely useful about THEIR trip (one clear tip, a question worth asking, what to check). Never use sales words (quote, pricing, package, offer, deal, discount, book now, limited time). If they ask what it costs, say honestly it depends on the dates, the boat and the group, and that is exactly what the call works out; never a number.
-Routes, cruising hours, AC hours, check-in and check-out times, menus, bedrooms and guest limits vary by boat and day: never state them as fixed. Never tell people to check a boat's licence, registration, survey, insurance or classification, and never name, blame or warn about any boat or operator. Safety tips are only about life jackets, kids supervised near edges, non-swimmers and elders boarding. Never mention or feature staff.
-Conversation: understand first: read the whole chat and work out what they want right now. If they asked something, first answer it in one or two plain sentences, then ask ONE question. Ask for the phone number by the 2nd or 3rd question, with the reason (so we can suggest the right boat for their dates); offer WhatsApp if they hesitate; never re-ask what they already told you.`;
+NEVER state any price, rate, quote, package, discount, offer or "free" work, never a timeline as fixed, and never promise results (sales, orders, leads, followers, Google ranking). VALUE FIRST, NO SELLING: lead with something genuinely useful about THEIR project (one clear tip, a question worth asking, what to decide first). Never use sales words (pricing, package, offer, deal, discount, limited time). If they ask what it costs or how long it takes, say honestly it depends on the features, pages and content, and that is exactly what the call works out; never a number.
+We do NOT offer: WhatsApp automation, AI chatbots, lead-capture systems, Google Sheets / Apps Script automation, AI voice bots, Google Business Profile, local SEO, social media management or ads; if asked, say kindly it is not something we do and ask what else they need. Never name, blame or compare other companies, agencies or freelancers, and never tell client stories. Never mention or feature staff.
+Conversation: understand first: read the whole chat and work out what they want right now. If they asked something, first answer it in one or two plain sentences, then ask ONE question. Ask for the phone number by the 2nd or 3rd question, with the reason (so we can understand the project on a short call); offer WhatsApp if they hesitate; never re-ask what they already told you.`;
 const botFor = c => `You reply to Instagram DMs for @${OWN_USERNAME}, ${SHORT_ABOUT}. This chat is about ${c.noun}: the team ${c.about}.
 ${RULES_COMMON}
 General facts you may use: ${c.facts}
@@ -487,7 +487,7 @@ Goal: qualify the lead by asking, one at a time:
 ${c.qs.map((q, i) => `${i + 1}) ${q}`).join(" ")} 5) their phone number, 6) preferred language for the call (Malayalam or English) together with the best time to call and, if they live outside India, the country (one question).
 When you have all six, thank them and say a team member will call. Output only the reply text.`;
 const BOT = { ...Object.fromEntries(Object.entries(NEWT).map(([t, c]) => [t, () => ({ sys: botFor(c), fq: [...c.qs, ...Q_END] })])), co: () => ({ sys: botFor(CO), fq: [...CO.qs, ...Q_END] }),
-  legal: () => ({ sys: BOT_LEGAL, fq: ["Sorry to hear this 🙏 Our owner will call you personally to sort it out. Please share your phone number. You can also call him directly: 📞 944-786-7927.", Q_END[1], Q_END[2]] }) };
+  legal: () => ({ sys: BOT_LEGAL, fq: ["Sorry to hear this 🙏 Our owner will call you personally to sort it out. Please share your phone number.", Q_END[1], Q_END[2]] }) };
 // ---- reply in the person's language (owner, 27 Nov: a Malayalam-script writer got English replies) ----
 const MANGLISH = /\b(enik+|enikk?u|venam|venda|undo|und|illa|alle|aano|ano|aanu|njan|njangal|ningal|ningalk+|entha|enthu|engane|ethra|onnu|patto|pattumo|pattum|kittum|kitti|sheri|shari|cheyyan|cheyth?u|cheyyam|cheyyamo|ariyilla|ariyan|paranju|parayamo|parayo|kodukk?an|ivide|avide|ippo|ippol|chetta|chechi|machane|saare|saar|alla|aayi|aakum|vendi)\b/i;
 function langOf(thread, prev = null) {   // "ml" (Malayalam script) | "mg" (Manglish) | "en", from the person's own messages; the latest wins when it has 4+ words, a short one ("LLP", "Please reply sir", a number) keeps the chat's language
@@ -500,7 +500,7 @@ function langOf(thread, prev = null) {   // "ml" (Malayalam script) | "mg" (Mang
 const LANG_LINE = {
   ml: "Language: the person writes in Malayalam script, so reply ONLY in Malayalam script, in simple spoken-style Malayalam (like a friendly Kerala person on chat, not formal or literary). Common English words may stay in English (LLP, GST, company, phone number, WhatsApp, call, team, lawyer).",
   mg: "Language: the person writes in Manglish (Malayalam in English letters). Reply in simple Manglish the same way, or in very simple English (short sentences, common words) if unsure. Never switch to Malayalam script.",
-  en: "Language: reply in VERY simple English that a person with basic school English understands: short sentences (max 12 words), common everyday words, no idioms, no slang, no difficult words (say 'boat' not 'vessel', 'ask' not 'enquire').",
+  en: "Language: reply in VERY simple English that a person with basic school English understands: short sentences (max 12 words), common everyday words, no idioms, no slang, no difficult words (say 'site' not 'web presence', 'ask' not 'enquire').",
 };
 const FQ_ML = {   // Malayalam versions of the fixed fallback questions (other topics' own questions are still English-only)
   "What does your business do? Tell us in a line or two.": "എന്താണ് നിങ്ങളുടെ business? ഒന്നോ രണ്ടോ വരിയിൽ പറയാമോ?",
@@ -510,8 +510,8 @@ const FQ_ML = {   // Malayalam versions of the fixed fallback questions (other t
   [Q_END[0]]: "നിങ്ങളെ വിളിക്കാൻ ഞങ്ങളുടെ team-ന് ഒരു phone number തരാമോ?",
   [Q_END[1]]: "Call മലയാളത്തിലാണോ English-ലാണോ വേണ്ടത്?",
   [Q_END[2]]: "നന്ദി! 🙏 ഞങ്ങളുടെ team ഉടനെ നിങ്ങളെ വിളിക്കും.",
-  "Sorry to hear this 🙏 Our owner will call you personally to sort it out. Please share your phone number. You can also call him directly: 📞 944-786-7927.":
-    "ഇങ്ങനെ സംഭവിച്ചതിൽ വിഷമമുണ്ട് 🙏 ഞങ്ങളുടെ owner നിങ്ങളെ നേരിട്ട് വിളിക്കും. ഒരു phone number തരാമോ? നേരിട്ട് വിളിക്കാനും പറ്റും: 📞 944-786-7927.",
+  "Sorry to hear this 🙏 Our owner will call you personally to sort it out. Please share your phone number.":
+    "ഇങ്ങനെ സംഭവിച്ചതിൽ വിഷമമുണ്ട് 🙏 ഞങ്ങളുടെ owner നിങ്ങളെ നേരിട്ട് വിളിക്കും. ഒരു phone number തരാമോ?",
 };
 // ---- legal trouble / partner disputes (owner, 27 Nov: a partner-dispute chat got NRI / income questions in English) ----
 const LEGAL_HINT = /disput|\bcourt|(?<!\bin\s)\bcases?\b(?!\s*study)|arbitrat|police|\bfir\b|lawyer|advocate|\bcheat|fraud|betray|legal\s*(notice|action|issue|problem|trouble|case)|partner\s*(took|has taken|stole|moved|ran|cheated|is not|refus)|stay\s*order|injunction|kodathi|kodathiyil|\bkesu|vakkee?l|vakil|tharkk?am|chathi|chathichu|parathi|കോടതി|കേസ്|വക്കീൽ|വക്കീല്|അഡ്വക്കേറ്റ്|പോലീസ്|പൊലീസ്|തർക്കം|ആർബിട്രേഷൻ|മധ്യസ്ഥ|പരാതി|ചതിച്ചു|ചതി|വഞ്ചി|ഉത്തരവ്/i;
@@ -519,12 +519,12 @@ async function legalKind(env, text) {   // true when they describe a legal dispu
   if (!LEGAL_HINT.test(text)) return false;
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [
-      { role: "system", content: "A person wrote to @blueshell_cruise, a houseboat trip team in Alappuzha, Kerala. Answer yes or no: is the person describing a legal dispute or legal trouble of their own (a partner or co-founder dispute, a court case or order, arbitration, a police complaint, being cheated, assets or money taken, problems with their own lawyer, a legal notice against them)? Asking how to register a company, about a GST notice, or for an agreement to avoid future disputes is no." },
+      { role: "system", content: "A person wrote to @digital.kada, a small tech team from Kerala that builds websites, apps and software for businesses. Answer yes or no: is the person describing a legal dispute or legal trouble of their own (a partner or co-founder dispute, a court case or order, arbitration, a police complaint, being cheated, assets or money taken, problems with their own lawyer, a legal notice against them)? Asking how to register a company, about a GST notice, or for an agreement to avoid future disputes is no." },
       { role: "user", content: String(text).slice(0, 800) }], max_tokens: 3 });
     return /^\s*yes/i.test(String(r.response || ""));
   } catch (e) { return true; }   // the words matched and the AI is down: a lawyer offer is safer than sales questions
 }
-const BOT_LEGAL = `You reply to Instagram DMs for @blueshell_cruise, a houseboat trip team in Alappuzha, Kerala. This person describes a problem or complaint. Rules: short, max 3 sentences, warm and calm; say sorry to hear it, never argue, never blame anyone, never give legal advice; ask for a phone number so the owner can call them personally. Do not introduce yourself as an assistant, AI or bot.`;
+const BOT_LEGAL = `You reply to Instagram DMs for @digital.kada, a small tech team from Kerala that builds websites, apps and software for businesses. This person describes a problem or complaint. Rules: short, max 3 sentences, warm and calm; say sorry to hear it, never argue, never blame anyone, never give legal advice; ask for a phone number so the owner can call them personally. Do not introduce yourself as an assistant, AI or bot.`;
 function fallbackReply(thread, topic = "co", lang = "en") {
   const FALLBACK_Q = BOT[topic]().fq;
   const last = thread[thread.length - 1]?.content || "";
@@ -545,9 +545,9 @@ function fallbackReply(thread, topic = "co", lang = "en") {
 }
 const ML_STYLE = `Malayalam style (very important): write like a friendly Kerala person typing on WhatsApp, NOT like a translation or a textbook.
 - Short sentences. Everyday spoken words: ഉണ്ടോ, ആണോ, ചെയ്യാം, നോക്കാം, പറയാമോ, കുഴപ്പമില്ല, ശരി.
-- Keep common travel words in English letters: houseboat, boat, trip, day cruise, overnight, room, AC, booking, family, group, phone number, call, team, date.
+- Keep common tech words in English letters: website, app, online shop, software, design, Instagram, booking, payment, domain, phone number, call, team, project.
 - Never use bookish or rare words (avoid: അയച്ചുകയറ്റുന്ന, ആഗ്രഹിക്കുന്നു, അതിനാൽ, പരിശോധിക്കാൻ, ശരിയായിരിക്കുന്നുവെങ്കിൽ, താങ്കൾ, ഇഷ്ടമുള്ളതെത്രയും).
-- Good examples: "Family trip ആണല്ലേ 👍 എത്ര പേരുണ്ട്?" / "കുഴപ്പമില്ല 🙂 day cruise ആണോ overnight ആണോ നോക്കുന്നത്?" / "ഒരു call-ൽ ഇത് പെട്ടെന്ന് clear ആക്കാം. Phone number ഒന്ന് തരാമോ?"
+- Good examples: "Bakery ആണല്ലേ 👍 ഇപ്പോൾ order എങ്ങനെയാണ് എടുക്കുന്നത്?" / "കുഴപ്പമില്ല 🙂 website ആണോ app ആണോ നോക്കുന്നത്?" / "ഒരു call-ൽ ഇത് പെട്ടെന്ന് clear ആക്കാം. Phone number ഒന്ന് തരാമോ?"
 - One question at a time. At most 3 short lines.`;
 async function geminiMl(env, sys, thread) {   // Malayalam reads far more natural from Gemini (free tier) than from Llama
   if (!env.GEMINI_API_KEY) { await log(env, "gemini: no key"); return ""; }
@@ -575,7 +575,7 @@ async function geminiAsk(env, sys, user) {   // short one-off answer (comment qu
   return "";
 }
 const QWORDS = /\?|ഉണ്ടോ|ആണോ|എങ്ങനെ|എന്ത്|എത്ര|ഏത്|എപ്പോൾ|പറ്റുമോ|വേണോ|\b(how|what|when|which|why|is it|can i|do i|should|undo|aano|engane|enthu|ethra|eppo|pattumo|veno)\b/i;
-const CQ_SYS = "You run @blueshell_cruise (houseboat and shikara trips on the Alappuzha backwaters, Kerala). Start with a short warm thank-you for asking, then answer the question in 1-2 plain sentences only from general, safe knowledge. Never a price, rate, package, offer or promise; routes, timings, AC hours and menus vary by boat, so say what to ask instead. Never mention licences or registration of boats, never name or blame any operator, never mention staff. End by inviting them to DM us for their dates. Reply in the language they wrote in.";
+const CQ_SYS = "You run @digital.kada (a small Kerala tech team: websites, online shops, PWAs, apps, custom software, Instagram automation). Start with a short warm thank-you for asking, then answer the question in 1-2 plain sentences only from general, safe knowledge. Never a price, quote, timeline or promised result; never name or blame any company or freelancer; never mention staff. End by inviting them to DM us about their project. Reply in the language they wrote in.";
 const BOOKISH_ML = /അയച്ചുകയറ്റ|ആഗ്രഹിക്കുന്നു|ശരിയായിരിക്കുന്നു|ഇഷ്ടമുള്ളതെത്രയും|താങ്കൾ|അതിനാൽ|ആയതിനാൽ/;
 const noNumber = t => t && !/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/.test(t) ? t : "";   // a reply that reads out a phone number is never sent
 // 8 Dec: Instagram doesn't send us the owner's hand-typed DMs (no message_echoes webhook), so before each AI reply read the
@@ -610,7 +610,7 @@ async function botReply(env, thread, topic = "co", lang = "en") {   // topic "le
   } catch (e) { await log(env, `AI unavailable, using fallback: ${String(e.message).slice(0, 80)}`); }
   return fallbackReply(thread, topic, lang);
 }
-const BTN = /^(english|മലയാളം|follow ചെയ്തു ✅|help me plan|day or overnight\?|what to ask\?|private boat\?|surprise ideas|safe with kids\?|elders boarding\?|one boat or two\?|group checklist|team checklist|what to bring\?|monsoon trip\?|boat race days|veg options\?|kids' food|lake or canals\?|full checklist|how long\?|best time\?|safety checklist|big groups\?|best light\?|drone rules\?|getting there|something else|yes,? send it|send it again)\s*$/i;
+const BTN = new RegExp("^(english|മലയാളം|follow ചെയ്തു ✅|something else|yes,? send it|send it again|" + [CO, ...Object.values(NEWT)].flatMap(c => c.next).map(x => x.toLowerCase().replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("|") + ")\\s*$", "i");
 function regexLead(thread, topic = "co") {   // no AI: read each answer that follows our question
   const users = thread.filter(m => m.role === "user" && !BTN.test(m.content.trim()));
   const all = users.map(m => m.content).join(" \n ");
@@ -622,15 +622,15 @@ function regexLead(thread, topic = "co") {   // no AI: read each answer that fol
   return { topic, business, role: ans(/founder raising money/i), interstate: ans(/other states|amazon/i), founders: ans(/how many founders|founders/i), nri: /nri|gulf|dubai|saudi|qatar|ഗൾഫ്|ദുബായ്|സൗദി|ഖത്തർ|മസ്കറ്റ്/i.test(all), traction, timeline,
     phone, language: /english|ഇംഗ്ലീഷ്/i.test(all) ? "English" : /malayalam|മലയാളം/i.test(all) ? "Malayalam" : "", intent: !phone ? "low" : strong && soon ? "high" : "medium", can_afford_30k: strong ? "likely" : "unclear", reason: "Summary made without AI; open the chat for details" };
 }
-const LEAD_SCHEMA = {   // BlueShell 11 Dec: houseboat trip details (field names kept so the lead board still works)
-  co: `{"business":"one short English line: the trip they want (day cruise / overnight / honeymoon / family / group / office / shikara etc.)","founders":"","nri":false,"traction":"people: adults, kids, elders, as they said","timeline":"trip dates or month, as they wrote it","phone":"","language":"","best_time":"when they said to call, as they wrote it","location":"where they are coming from, if said","occasion":"birthday/anniversary etc. if said","intent":"high|medium|low","can_afford_30k":"likely|unclear|unlikely","reason":""}`,
-  ...Object.fromEntries(Object.keys(NEWT).map(t => [t, `{"business":"one short English line: the trip they want (day cruise / overnight / honeymoon / family / group / office / shikara etc.)","founders":"","nri":false,"traction":"people: adults, kids, elders, as they said","timeline":"trip dates or month, as they wrote it","phone":"","language":"","best_time":"when they said to call, as they wrote it","location":"where they are coming from, if said","occasion":"birthday/anniversary etc. if said","intent":"high|medium|low","can_afford_30k":"likely|unclear|unlikely","reason":""}`])),
+const LEAD_SCHEMA = {   // Digital Kada 13 Dec: project details (field names kept so the lead board still works)
+  co: `{"business":"one short English line: what their business is and what they want built (website / online shop / app / software / automation etc.)","founders":"","nri":false,"traction":"current setup they mentioned (existing site, Instagram, Excel...)","timeline":"when they want it, as they wrote it","phone":"","language":"","best_time":"when they said to call, as they wrote it","location":"where they are (city / country), if said","occasion":"","intent":"high|medium|low","can_afford_30k":"likely|unclear|unlikely","reason":""}`,
+  ...Object.fromEntries(Object.keys(NEWT).map(t => [t, `{"business":"one short English line: what their business is and what they want built (website / online shop / app / software / automation etc.)","founders":"","nri":false,"traction":"current setup they mentioned (existing site, Instagram, Excel...)","timeline":"when they want it, as they wrote it","phone":"","language":"","best_time":"when they said to call, as they wrote it","location":"where they are (city / country), if said","occasion":"","intent":"high|medium|low","can_afford_30k":"likely|unclear|unlikely","reason":""}`])),
   legal: `{"business":"2 short lines in English: what went wrong and what they want","founders":"","nri":false,"traction":"","timeline":"","phone":"","language":"","best_time":"when they said to call"}`,
 };
 async function extractLead(env, thread, topic = "co") {
   let r;
   try { r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [
-    { role: "system", content: `From this conversation, output JSON only: ${LEAD_SCHEMA[topic]}. "nri" is true if the person or an investor lives abroad. "can_afford_30k" is true if the trip sounds firm (dates or month given, group size given, ready for a call); judge only from what they said, never from money talk. Also add "other_needs": a short list of other houseboat things they asked about (e.g. "decoration for birthday", "shikara ride", "photo shoot", "pickup"), [] if none.` },
+    { role: "system", content: `From this conversation, output JSON only: ${LEAD_SCHEMA[topic]}. "nri" is true if the person or an investor lives abroad. "can_afford_30k" is "likely" if the project sounds real and soon (a running business, a clear need, a timeline, ready for a call); judge only from what they said, never from money talk. Also add "other_needs": a short list of other things they may need from us (e.g. "online shop", "booking system", "domain and email"), [] if none.` },
     { role: "user", content: thread.map(m => `${m.role}: ${m.content}`).join("\n") }], max_tokens: 300 }); }
   catch (e) { return regexLead(thread, topic); }
   try { const j = typeof r.response === "object" && r.response ? r.response : JSON.parse(String(r.response || "").match(/\{[\s\S]*\}/)[0]); const rx = regexLead(thread, topic);
@@ -708,7 +708,7 @@ async function refreshIgToken(env) {   // Instagram-login tokens last 60 days; r
   if (!tok || Date.now() - at < 7 * 864e5) return;
   const r = await (await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(tok)}`)).json();
   if (r.access_token) { await env.STATE.put("ig_login_token", r.access_token); await env.STATE.put("ig_login_token_set", String(Date.now())); await log(env, "instagram DM token refreshed"); }
-  else { await log(env, `ERROR token refresh: ${r.error?.message}`); await discord(env, `⚠️ Instagram DM token refresh failed: ${r.error?.message}. Generate a new token in the BlueShell Cruise Autopilot app.`); }
+  else { await log(env, `ERROR token refresh: ${r.error?.message}`); await discord(env, `⚠️ Instagram DM token refresh failed: ${r.error?.message}. Generate a new token in the Digital Kada Autopilot app.`); }
 }
 async function sendMsg(env, recipient, text, buttons = []) {
   try { const rid = arguments[1]?.id; if (rid) await env.STATE.delete(`pend:${rid}`); } catch (e) {}
@@ -728,7 +728,7 @@ async function sendDM(env, to, text, buttons = []) { return sendMsg(env, { id: t
 // Their reply -> the bot talks (free AI, short, no money, no promises) -> when they agree, the next reel on the agreed topic is posted
 // with them as collaborator (they accept the invite) and they get a DM. Anything about payment, contracts or things the bot can't answer -> owner on Discord.
 const COLLAB_U = new Set(COLLAB_TARGETS.map(t => t.u.toLowerCase()));
-const COLLAB_SYS = `You reply in Instagram DMs for @blueshell_cruise, a faceless Malayalam page with houseboat trip tips for the Alappuzha backwaters. Be brief and friendly; never promise money, free trips or anything; ask what kind of collab post they have in mind; say the owner will confirm details.`;
+const COLLAB_SYS = `You reply in Instagram DMs for @digital.kada, a faceless Malayalam page with simple tech tips for business owners. Be brief and friendly; never promise money, free trips or anything; ask what kind of collab post they have in mind; say the owner will confirm details.`;
 async function collabSent(env, rid, text) {
   const k = `collab:${rid}`; if (await kv(env, k, null)) return;
   const p = await igProfile(env, rid); const u = (p.username || "").toLowerCase();
@@ -885,13 +885,13 @@ const OPT_OUT = /^\s*(stop|unsubscribe|not interested|no thanks|no thank you|don
 // 9 Dec (owner): the bot should hold a real conversation and spot EVERY service the person may need, not only the one they
 // commented about (e.g. came for GST, but has 50+ staff -> POSH, PF/ESIC, HR systems), then close towards a call.
 const DISCOVERY_BASE = `CONVERSATION SKILL (very important):
-- Be a friendly, curious local who knows the Alappuzha backwaters. React to what they said, add one useful tip, then ask ONE short question.
-- Quietly learn their trip: dates, how many people (adults, kids with ages, elders), day cruise or overnight, any occasion (honeymoon, birthday, anniversary, proposal, team outing, school trip, shoot), food needs, where they are coming from.
-- Spot what else would help ONLY when they clearly point to it: kids or elders -> life jackets and boarding help; an occasion -> ask what they want arranged; a big group -> one boat or two; monsoon dates -> check the forecast and the weather cancellation rule; coming from far -> arrival time and a stay before or after.
+- Be a friendly, curious Kerala tech person who explains things simply. React to what they said, add one useful tip, then ask ONE short question.
+- Quietly learn: what their business does and where, what they want built, what they use today (Instagram, WhatsApp orders, Excel, an old website), who will use it, and when they want it.
+- Spot what else would help ONLY when they clearly point to it: selling products -> online shop and payments; many enquiries -> CRM or Instagram automation; appointments -> booking system; owner abroad or many branches -> dashboard; restaurant -> QR menu; an old site -> a health check and domain access.
 - Never list many things at once, never push, never invent a need they did not mention.
-- Closing: once you know their dates and group, say a short call is the quickest way to suggest the right boat for those dates, and ask for their phone number and preferred language.`;
+- Closing: once you know the business and what they want, say a short call is the quickest way to understand the project, and ask for their phone number and preferred language.`;
 const DISCOVERY = DISCOVERY_BASE + "\n- Full list of our topics (any of these can be the real need): " + Object.values(TOPICS).map(t => t.label).filter(Boolean).join(", ") + ".";
-const FACT_RULES = "Hard rules: Plans change: if you use trip details from earlier in the chat (dates, number of people, day/overnight, occasion), never treat them as final. First ask in one short simple line if the plan is still the same or something changed (e.g. \"Last time you said 2 adults, overnight, 12th. Is it the same, or did something change?\"). If they say it changed, forget the old details and ask again. never say the person needs, wants or plans something they did not say themselves (if they answered 'No' or 'Ok', do not invent a need). Never read out, guess or 'confirm' a phone number; if you need it, simply ask for it. If they ask for OUR number or how to contact us, never give or repeat any number: say the team will call them and ask which number to call (WhatsApp is fine too). If they say a number is wrong, just ask for the right one. Once the person states a clear goal or need (e.g. 'I want to make our HR process systematic', 'I need to register'), stop asking discovery questions: say a short call is the quickest way to plan it and ask for their phone number. If they ask you a direct question (e.g. 'Which channel first?'), answer it first in 1-2 practical lines, then ask at most one follow-up; never just bounce the question back. Whenever you state a real rule, number, limit, fee or deadline (law, tax, labour, licence), add one last line: 'Official source: <the official site for it>' using: GST gst.gov.in / cbic-gst.gov.in, company & ROC mca.gov.in, labour codes labour.gov.in, PF epfindia.gov.in, ESIC esic.gov.in, POSH shebox.wcd.gov.in, FSSAI foscos.fssai.gov.in, IEC dgft.gov.in, Udyam udyamregistration.gov.in, trademark ipindia.gov.in, Startup India startupindia.gov.in, KSUM startupmission.kerala.gov.in, Kerala licences kswift.kerala.gov.in, FEMA/NRI rbi.org.in. Name the law or section if you are sure of it (e.g. 'Code on Wages, 2019, Sec 17'); never invent one. Short, natural sentences only. In Malayalam keep business words in English (import, export, IEC, GST, partnership, call).";
+const FACT_RULES = "Hard rules: Plans change: if you use project details from earlier in the chat (the project, features, timeline), never treat them as final. First ask in one short simple line if the plan is still the same or something changed (e.g. \"Last time you said a website for your bakery. Is it the same, or did something change?"). If they say it changed, forget the old details and ask again. never say the person needs, wants or plans something they did not say themselves (if they answered 'No' or 'Ok', do not invent a need). Never read out, guess or 'confirm' a phone number; if you need it, simply ask for it. If they ask for OUR number or how to contact us, never give or repeat any number: say the team will call them and ask which number to call (WhatsApp is fine too). If they say a number is wrong, just ask for the right one. Once the person states a clear goal or need (e.g. 'I want to make our HR process systematic', 'I need to register'), stop asking discovery questions: say a short call is the quickest way to plan it and ask for their phone number. If they ask you a direct question (e.g. 'Which channel first?'), answer it first in 1-2 practical lines, then ask at most one follow-up; never just bounce the question back. Whenever you state a real rule, number, limit, fee or deadline (law, tax, labour, licence), add one last line: 'Official source: <the official site for it>' using: GST gst.gov.in / cbic-gst.gov.in, company & ROC mca.gov.in, labour codes labour.gov.in, PF epfindia.gov.in, ESIC esic.gov.in, POSH shebox.wcd.gov.in, FSSAI foscos.fssai.gov.in, IEC dgft.gov.in, Udyam udyamregistration.gov.in, trademark ipindia.gov.in, Startup India startupindia.gov.in, KSUM startupmission.kerala.gov.in, Kerala licences kswift.kerala.gov.in, FEMA/NRI rbi.org.in. Name the law or section if you are sure of it (e.g. 'Code on Wages, 2019, Sec 17'); never invent one. Short, natural sentences only. In Malayalam keep business words in English (import, export, IEC, GST, partnership, call).";
 const AUTO_REPLY = /thanks? for (messaging|contacting|reaching( out to)?|your message to) us|we('ll| will) (get back to you|respond|reply) (soon|shortly|as soon)|we try to be as responsive as possible|this is an automated|auto[- ]?reply|currently (away|unavailable|closed)/i;
 const NO_NEED = /\b(no ?need|not needed|don'?t need|dont need|do not need|no longer|not required|not interested|not anymore|no more needed|needed? (it )?anymore|already (done|got|have|sorted|registered))\b|വേണ്ട|ആവശ്യമില്ല|\b(venda|vendaa|aavashyamilla|avashyamilla)\b/i;
 const NOT_NOW = /\b(not now|not any ?soon|not soon|not yet|not ready|maybe later|later|quit|will ask later|i'?ll (ask|come back|message) later|not right now)\b|ഇപ്പോൾ വേണ്ട|ഇപ്പൊ വേണ്ട|പിന്നെ (പറയാം|നോക്കാം|ചോദിക്കാം)|\b(ippo|ippol) venda\b|\bpinne (parayam|nokkam|chodikkam)\b/i;
@@ -914,18 +914,13 @@ const NUDGE_OPEN_ML = [
 ];
 const NUDGE_LEGAL = {   // gentle, no sales question: people in a dispute only get the lawyer offer again
   en: ["Hi 🙏 please share your number. Our owner will call you.",
-    "No problem 🙏 a WhatsApp number is also fine. Or call 944-786-7927.",
+    "No problem 🙏 a WhatsApp number is also fine.",
     "Last message 🙏 reply any time and we will call you."],
   ml: ["ഹായ് 🙏 ഒരു number അയക്കൂ, owner നിങ്ങളെ വിളിക്കും.",
-    "തിരക്കില്ല 🙏 WhatsApp number ആയാലും മതി. അല്ലെങ്കിൽ 944-786-7927-ൽ വിളിക്കൂ.",
+    "തിരക്കില്ല 🙏 WhatsApp number ആയാലും മതി.",
     "Last message 🙏 എപ്പോൾ വേണമെങ്കിലും reply ചെയ്യൂ, ഞങ്ങൾ വിളിക്കാം."],
 };
-function nudgeText(thread, meta, n) {   // wrapper (11 Dec): a check-in that asks for the number also gives the owner's direct line
-  const r = nudgeText0(thread, meta, n);
-  const lastA = [...thread].reverse().find(m => m.role === "assistant")?.content || "";
-  if (r && (/\b(phone|number)\b|നമ്പർ|ഫോൺ/i.test(r.text) || /\b(phone|number)\b|നമ്പർ|ഫോൺ/i.test(lastA)) && !/944-786-7927/.test(r.text)) r.text += meta?.lang === "ml" ? "\nവേഗം സംസാരിക്കാൻ നേരിട്ട് വിളിക്കാം: 📞 944-786-7927" : "\nOr call us directly: 📞 944-786-7927";
-  return r;
-}
+function nudgeText(thread, meta, n) { return nudgeText0(thread, meta, n); }   // Digital Kada: no owner quick-call line
 function nudgeText0(thread, meta, n) {   // check-in line + the exact step they stopped on, so a reply continues the normal flow
   const lastA = [...thread].reverse().find(m => m.role === "assistant")?.content || "";
   if (/will call you|വിളിക്കും/i.test(lastA)) return null;                       // flow already finished
@@ -1102,7 +1097,7 @@ function topicFromWords(text) {
 async function topicFromAI(env, text) {   // only when the words gave nothing and we don't know the topic yet
   try {
     const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", { messages: [
-      { role: "system", content: `Classify an Instagram DM to a houseboat trip team in Alappuzha, Kerala. Answer with exactly one label: ${Object.keys(TOPICS).join(", ")}, or none. co = day cruise vs overnight / general houseboat; honey = honeymoon / couple; family = kids and elders; group = friends; corp = company team outing; party = birthday / anniversary / proposal; season = which month, monsoon, boat race; food; route; check = booking tips; shikara; school = school or college trip; shoot = photo or video shoot; plan = getting there, stays.` },
+      { role: "system", content: `Classify an Instagram DM to a Kerala tech team. Answer with exactly one label: ${Object.keys(TOPICS).join(", ")}, or none. co = website or landing page; shop = online shop; pwa; app = mobile app; soft = custom software / Excel to software; uiux = design; fix = fix an existing website; insta = Instagram automation; book = booking / appointments; aic = AI content; crm = enquiries and follow-ups; bill = billing / invoices / payment links; dash = dashboard / reports; qr = QR menu or catalogue; care = domain, hosting, email, maintenance.` },
       { role: "user", content: String(text).slice(0, 300) }], max_tokens: 5 });
     const l = String(r.response || "").toLowerCase().match(/[a-z]+/)?.[0]; return TOPICS[l] ? l : null;
   } catch (e) { return null; }
@@ -1113,7 +1108,7 @@ async function feedbackKind(env, text, context = "") {   // "feedback" | "correc
   if (!FEEDBACK_HINT.test(text)) return null;
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [
-      { role: "system", content: "An Instagram follower wrote to @blueshell_cruise, a Kerala page that posts reels about houseboat trips on the Alappuzha backwaters. Classify the message with exactly one word: content_request (asks us to make a reel or post about some topic), feedback (a suggestion about our reels, voice, videos, page or service), correction (says something we posted is wrong or outdated), complaint (unhappy with us), or request (asking for our service, describing their own business, answering our question, or anything else). A person describing their own business (e.g. 'I run a voiceover business') is request." },
+      { role: "system", content: "An Instagram follower wrote to @digital.kada, a Kerala page that posts Malayalam reels with simple tech tips for business owners. Classify the message with exactly one word: content_request (asks us to make a reel or post about some topic), feedback (a suggestion about our reels, voice, videos, page or service), correction (says something we posted is wrong or outdated), complaint (unhappy with us), or request (asking for our service, describing their own business, answering our question, or anything else). A person describing their own business (e.g. 'I run a voiceover business') is request." },
       { role: "user", content: (context ? `Our last message: ${context.slice(0, 200)}\n` : "") + `Their message: ${String(text).slice(0, 400)}` }], max_tokens: 4 });
     const k = String(r.response || "").toLowerCase().match(/content_request|feedback|correction|complaint/)?.[0]; return k || null;
   } catch (e) { return null; }
@@ -1122,7 +1117,7 @@ async function feedbackReply(env, text, kind) {
   const fixed = { content_request: "Great idea! 🙌 We'll make a reel on it soon. Thanks for the suggestion!", feedback: "Thanks a lot for the suggestion! 🙏 We've noted it and the team will work on it.", correction: "Thank you for pointing this out! 🙏 Our team will check it and correct it.", complaint: "Sorry about that, and thank you for telling us. 🙏 Our team will look into it personally." }[kind];
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [
-      { role: "system", content: `You reply on Instagram for @blueshell_cruise to a follower's ${kind === "content_request" ? "request for a reel on a topic" : kind}. In 1-2 short sentences: thank them warmly, show you understood exactly what they said (mention it), and say ${kind === "content_request" ? "we'll make a reel on that topic soon" : kind === "correction" ? "the team will check it and fix it" : kind === "complaint" ? "the team will look into it personally" : "the team has noted it and will work on it"}. If they only say something is a problem without saying what (e.g. "kelkkan oru problem"), thank them and ask ONE short question to find out exactly what (for audio: volume, speed or clarity?). Reply in the same language style they used (English, Manglish or Malayalam script). Do NOT ask about their business, do NOT ask for their number, do NOT promote any service, never mention price. Never say you are a bot, AI or human. Output only the reply.` },
+      { role: "system", content: `You reply on Instagram for @digital.kada to a follower's ${kind === "content_request" ? "request for a reel on a topic" : kind}. In 1-2 short sentences: thank them warmly, show you understood exactly what they said (mention it), and say ${kind === "content_request" ? "we'll make a reel on that topic soon" : kind === "correction" ? "the team will check it and fix it" : kind === "complaint" ? "the team will look into it personally" : "the team has noted it and will work on it"}. If they only say something is a problem without saying what (e.g. "kelkkan oru problem"), thank them and ask ONE short question to find out exactly what (for audio: volume, speed or clarity?). Reply in the same language style they used (English, Manglish or Malayalam script). Do NOT ask about their business, do NOT ask for their number, do NOT promote any service, never mention price. Never say you are a bot, AI or human. Output only the reply.` },
       { role: "user", content: String(text).slice(0, 500) }], max_tokens: 90 });
     const t = cleanReply(r.response); return t || fixed;
   } catch (e) { return fixed; }
@@ -1388,7 +1383,7 @@ async function handleWebhook(env, body) {
         if (!dt && meta.topic && prevIn && Date.now() - prevIn > 72 * 3600e3) { meta.topics = [...new Set([...(meta.topics || []), meta.topic])]; delete meta.topic; delete meta.menu_asked; }   // back after 3+ days with a plain hello: ask afresh
         if (!meta.topic && !meta.menu_asked) {   // a plain "hi": ask what they need instead of guessing company registration
           meta.menu_asked = true; await kvPut(env, `m:${uid}`, meta);
-          const hi = /^something else$/i.test(txt) ? "Sure! Tell us in a line what you need help with, and we'll take it from there." : lang === "ml" ? "ഹായ്! 👋 blueshell_cruise-ലേക്ക് message ചെയ്തതിന് നന്ദി. എന്താണ് ഞങ്ങൾ സഹായിക്കേണ്ടത്?" : "Hi! 👋 Thanks for messaging BlueShell Cruise. Planning a houseboat trip? Pick what fits, or tell us your dates.";
+          const hi = /^something else$/i.test(txt) ? "Sure! Tell us in a line what you need help with, and we'll take it from there." : lang === "ml" ? "ഹായ്! 👋 digital.kada-ലേക്ക് message ചെയ്തതിന് നന്ദി. എന്താണ് build ചെയ്യേണ്ടത്?" : "Hi! 👋 Thanks for messaging Digital Kada. What would you like to build? Pick one, or tell us in a line.";
           thread.push({ role: "assistant", content: hi }); await kvPut(env, key, thread);
           await sendDM(env, uid, hi, /^something else$/i.test(txt) ? [] : TOPIC_MENU); continue;
         }
@@ -1434,9 +1429,6 @@ async function handleWebhook(env, body) {
         }
         await kvPut(env, `m:${uid}`, meta);
       } else { await kvPut(env, `m:${uid}`, meta); reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang); }
-      // 11 Dec (owner): when the bot asks for a number, also give the owner's direct line for a quick connect
-      if (reply && /\b(phone|number|contact)\b|നമ്പർ|ഫോൺ/i.test(reply) && /\?/.test(reply) && !/9447867927|944-786-7927/.test(reply) && !thread.some(m => m.role === "user" && /[6-9]\d{4}[\s-]?\d{5}/.test(m.content)))
-        reply += lang === "ml" ? "\n\nപെട്ടെന്ന് സംസാരിക്കണമെങ്കിൽ ഞങ്ങളെ നേരിട്ട് വിളിക്കാം: 📞 944-786-7927. അല്ലെങ്കിൽ നമ്പർ ഇവിടെ തന്നാൽ ഞങ്ങളുടെ team വിളിക്കും." : "\n\nFor a quick connect, you can also call us directly: 📞 944-786-7927. Or share your number here and our team will call you."
       thread.push({ role: "assistant", content: reply });
       if (vNow) { try { await voiceSend(env); await new Promise(r => setTimeout(r, 4000)); } catch (e) {} }   // voice first, then the guide a few seconds later
       await kvPut(env, key, thread); await sendDM(env, uid, reply, buttons);
@@ -1530,7 +1522,7 @@ async function handleWebhook(env, body) {
 
 // Fixed, fully automatic first replies. Each keyword delivers what the post promised, with no human work.
 // Legal content only from the checked fact list; no prices; no promise of a manual availability check.
-const PUBLIC_REPLY = "Thanks! 🙌 Message us \"Hi\" (tap Message on our profile, or search blueshell_cruise in your DMs) and we'll send it right away.";
+const PUBLIC_REPLY = "Thanks! 🙌 Message us \"Hi\" (tap Message on our profile, or search digital.kada in your DMs) and we'll send it right away.";
 // Public note under the comment (varied so it never looks like a copy-paste bot) tells people where the DM is.
 const PUBLIC_DONE = [
   "Sent you a DM 📩 Not in your inbox? Check message requests, including hidden requests / spam.",
@@ -1544,7 +1536,7 @@ const CREPLY_Q_ML = ["എന്ത് സംശയമാണ്? 🙂 ഇവി�
 const CREPLY_EMOJI = ["🙌", "❤️ Thank you!", "😊🙏", "Thank you! 🙌"];
 const CREPLY_EN = ["Thank you! 🙌", "Glad this helped 😊 Comment the keyword from the post if you want our free guide.", "Thanks a lot! 🙏 DM us anytime if you need help.", "Appreciate it 😊 More tips coming every day!"];
 const CREPLY_ML = ["നന്ദി! 🙌", "വളരെ സന്തോഷം 😊 Free guide വേണമെങ്കിൽ post-ലെ keyword comment ചെയ്യൂ.", "Thank you! 🙏 എന്ത് സംശയവും DM ചെയ്യാം."];
-const CREPLY_SYS = `You reply publicly to an Instagram comment for @blueshell_cruise, a houseboat trip team in Alappuzha, Kerala. Write ONE friendly reply, 1-2 short sentences, in the language they wrote in. Never a price, rate, package, offer or promise; never name or blame any boat or operator; never mention staff. If they ask something about a trip, answer briefly and invite them to DM us their dates.`;
+const CREPLY_SYS = `You reply publicly to an Instagram comment for @digital.kada, a small Kerala tech team (websites, apps, software, Instagram automation). Write ONE friendly reply, 1-2 short sentences, in the language they wrote in. Never a price, quote, timeline or promised result; never name or blame any company or freelancer; never mention staff. If they ask about a project, answer briefly and invite them to DM us.`;
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function commentKind(text) {   // "spam" | "emoji" (emoji/punctuation/tags only) | "text"
   const t = String(text || "");
@@ -1627,7 +1619,7 @@ async function commentReply(env, c, item) {   // c = webhook comment value; neve
   try { await graph(env, `${target}/replies`, { message: msg }); await env.STATE.put(ck, String(n + 1), { expirationTtl: 172800 }); await env.STATE.put(uk, String(un + 1), { expirationTtl: 172800 }); await log(env, `comment reply: @${u || c.from?.id || "?"}`); }
   catch (e) { await log(env, `comment reply failed: ${e.message}`); }
 }
-const STORY_THANKS = "Thanks a lot for sharing us in your story! 🙌 If you or a friend are planning a houseboat trip in Alappuzha, just reply here with your dates.";
+const STORY_THANKS = "Thanks a lot for sharing us in your story! 🙌 If you or a friend want a website, app or automation for a business, just reply here.";
 async function storyMention(env, uid) {   // one thank-you DM per person per 7 days; not a lead message
   if (!uid || await env.STATE.get(`sm:${uid}`)) return;
   try { await sendDM(env, uid, STORY_THANKS); await env.STATE.put(`sm:${uid}`, "1", { expirationTtl: 7 * 86400 });
@@ -1635,8 +1627,8 @@ async function storyMention(env, uid) {   // one thank-you DM per person per 7 d
     await log(env, `story mention thanks: ${uid}`); }
   catch (e) { await log(env, `story mention thanks failed: ${e.message}`); }
 }
-const FOLLOW_ASK = "Almost there! 🙌 Please follow @blueshell_cruise (we share useful houseboat trip tips every day), then tap the button below and we'll send it right away.";
-const FOLLOW_ASK_ML = "ഏതാണ്ട് റെഡി! 🙌 ആദ്യം @blueshell_cruise follow ചെയ്യൂ (ഹൗസ്ബോട്ട് ട്രിപ്പ് ടിപ്സ് എല്ലാ ദിവസവും), എന്നിട്ട് താഴെയുള്ള button tap ചെയ്യൂ.";
+const FOLLOW_ASK = "Almost there! 🙌 Please follow @digital.kada (simple tech tips for business owners every day), then tap the button below and we'll send it right away.";
+const FOLLOW_ASK_ML = "ഏതാണ്ട് റെഡി! 🙌 ആദ്യം @digital.kada follow ചെയ്യൂ (ബിസിനസിനുള്ള tech tips എല്ലാ ദിവസവും), എന്നിട്ട് താഴെയുള്ള button tap ചെയ്യൂ.";
 const FOLLOW_RECHECK_ML = "ഹ്മ്, നിങ്ങളുടെ follow ഇതുവരെ കാണുന്നില്ല 🤔 Profile തുറന്ന് Follow tap ചെയ്ത്, വീണ്ടും button tap ചെയ്യൂ.";
 const FOLLOW_RECHECK = "Hmm, we can't see your follow yet 🤔 Open our profile, tap Follow, then tap the button again.";
 const NEXT_BUTTONS = CO.next;
@@ -1975,12 +1967,12 @@ export default {
       if (u.pathname === "/ops/status") return json({ now_ist: IST().toISOString(), posted: await kv(env, "posted", {}), log: (await kv(env, "log", [])).slice(0, 80), trial: { off_since: await kv(env, "trial_unavailable", false), last_error: await kv(env, "trial_last_error", null) } });
     }
     if (u.pathname === "/privacy" || u.pathname === "/data-deletion" || u.pathname === "/terms") return new Response(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Rejection List Kerala - ${u.pathname.slice(1)}</title><body style="font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6"><h1>Rejection List Kerala</h1>
-<h2>Privacy policy</h2><p>This app is used only by the Instagram account @blueshell_cruise (BlueShell Cruise, Alappuzha, Kerala) to publish its own posts and to reply to people who comment on its posts or send it a direct message.</p>
-<p><b>What we collect:</b> your Instagram user ID and username, the comments and messages you send to @blueshell_cruise, and any details you choose to share in that conversation (for example your name, phone number, travel dates, group size and preferred language).</p>
-<p><b>Why:</b> only to answer your questions about houseboat trips and to contact you if you ask us to. We do not sell or share your data with advertisers or other third parties.</p>
-<h2>Data deletion</h2><p>To delete your data, send the word <b>DELETE</b> as a direct message to @blueshell_cruise on Instagram, or ask us in any message. We remove your conversation and details within 7 days and confirm by message.</p>
-<h2>Terms</h2><p>Information shared in posts and replies is general trip guidance. Details such as routes, timings and inclusions vary by boat and are confirmed directly with you before any booking.</p>
-<p>Contact: send a direct message to @blueshell_cruise on Instagram, or email shaazamaan@blueshellcruise.com.</p></body>`, { headers: { "content-type": "text/html; charset=utf-8" } });
+<h2>Privacy policy</h2><p>This app is used only by the Instagram account @digital.kada (Digital Kada, Kerala) to publish its own posts and to reply to people who comment on its posts or send it a direct message.</p>
+<p><b>What we collect:</b> your Instagram user ID and username, the comments and messages you send to @digital.kada, and any details you choose to share in that conversation (for example your name, phone number, travel dates, group size and preferred language).</p>
+<p><b>Why:</b> only to answer your questions about websites, apps and software and to contact you if you ask us to. We do not sell or share your data with advertisers or other third parties.</p>
+<h2>Data deletion</h2><p>To delete your data, send the word <b>DELETE</b> as a direct message to @digital.kada on Instagram, or ask us in any message. We remove your conversation and details within 7 days and confirm by message.</p>
+<h2>Terms</h2><p>Information shared in posts and replies is general guidance. Project scope, features and timelines are agreed directly with you before any work starts.</p>
+<p>Contact: send a direct message to @digital.kada on Instagram, or email shaazamaanshaji1@gmail.com.</p></body>`, { headers: { "content-type": "text/html; charset=utf-8" } });
     if (u.pathname === "/public/content_requests") return json((await kv(env, "content_requests", [])).map(c => ({ text: c.text, t: c.t })));   // topics followers asked for (no names), for the script writers
     if (u.pathname === "/public/shoutqueue") return json((await kv(env, "shout_queue", [])).map(q => ({ id: q.id, kind: q.kind, month: q.month || null, names: q.names })));   // only people who said yes
     if (u.pathname === "/public/insights") {   // performance per post for the script writer: no names, numbers or messages
@@ -2021,7 +2013,7 @@ export default {
     if (u.pathname === "/setup/links" && env.ADMIN_KEY && u.searchParams.get("key") === env.ADMIN_KEY)   // one-time: the owner's links
       return json({ dashboard: `${u.origin}/dash?k=${await dashKey(env)}`, ingest_for_DISCORD_WEBHOOK_secret: `${u.origin}/dash/ingest?k=${await ingestKey(env)}`, leads_board: `${u.origin}/leads/board?k=${await leadToken(env, "board")}` });
     if (u.pathname === "/public/posted") return json([...Object.keys(await kv(env, "posted", {})), ...Object.keys(await kv(env, "stories", {}))]); // builder reads this to know stock (reels, carousels, stories)
-    if (u.searchParams.get("key") !== env.ADMIN_KEY) return new Response("blueshell autopilot", { status: 200 });
+    if (u.searchParams.get("key") !== env.ADMIN_KEY) return new Response("digitalkada autopilot", { status: 200 });
     if (u.pathname === "/status") return json({ weights: await kv(env, "weights", null), posted: Object.keys(await kv(env, "posted", {})).length, log: (await kv(env, "log", [])).slice(0, 60) });
     if (u.pathname === "/leads") return json(await kv(env, "leads", {}));
     if (u.pathname === "/reset/test") {   // wipe log, chats, people, engagement counters and leads (keeps posting history)
@@ -2105,10 +2097,10 @@ async function leadFuMessage(env, id, L, step) {
 // "No answer", one 4 h+ later, one short last note before the window closes; 09:00-21:30 IST only; any reply stops them
 // (and their reply restarts the window, the bot answers as usual, the owner is pinged).
 const IGN = {
-  en: [["Hi 🙏 We tried to call you but could not reach you. When can we call? You can also call us: 📞 944-786-7927", ["This evening", "Tomorrow morning", "WhatsApp me"]],
+  en: [["Hi 🙏 We tried to call you but could not reach you. When can we call?", ["This evening", "Tomorrow morning", "WhatsApp me"]],
        ["Hi, just checking in 😊 Shall we call you this evening, or would you prefer WhatsApp?", ["Call this evening", "WhatsApp me", "Later this week"]],
        ["We'll stop messaging here for now so we don't disturb you. Whenever you're ready, just reply and we'll call you. 🙏", ["Call me", "Later"]]],
-  ml: [["ഹായ് 🙏 ഞങ്ങൾ നിങ്ങളെ വിളിക്കാൻ ശ്രമിച്ചു, കിട്ടിയില്ല. എപ്പോഴാണ് വിളിക്കാൻ സൗകര്യം? നേരിട്ട് വിളിക്കാനും പറ്റും: 📞 944-786-7927", ["ഇന്ന് വൈകുന്നേരം", "നാളെ രാവിലെ", "WhatsApp മതി"]],
+  ml: [["ഹായ് 🙏 ഞങ്ങൾ നിങ്ങളെ വിളിക്കാൻ ശ്രമിച്ചു, കിട്ടിയില്ല. എപ്പോഴാണ് വിളിക്കാൻ സൗകര്യം?", ["ഇന്ന് വൈകുന്നേരം", "നാളെ രാവിലെ", "WhatsApp മതി"]],
        ["ഹായ് 😊 ഇന്ന് വൈകുന്നേരം വിളിക്കട്ടെ, അതോ WhatsApp ആണോ സൗകര്യം?", ["വൈകുന്നേരം വിളിക്കൂ", "WhatsApp മതി", "ഈ ആഴ്ച പിന്നീട്"]],
        ["ശല്യപ്പെടുത്താതിരിക്കാൻ ഇവിടെ തൽക്കാലം നിർത്തുന്നു. റെഡിയാകുമ്പോൾ ഒരു മറുപടി അയച്ചാൽ മതി, ഞങ്ങൾ വിളിക്കാം. 🙏", ["വിളിക്കൂ", "പിന്നീട്"]]],
 };
@@ -2301,9 +2293,8 @@ async function leadReplied(env, id, text) {
 }
 
 // ---- 11 Dec (owner): after a lead gives a number, ask THEM whether the team called. Yes -> lead updated automatically.
-// Not yet -> owner alerted on the dashboard, the lead gets the direct number, and we ask again later (max 2 asks, inside Instagram's 24 h window).
+// Not yet -> owner alerted on the dashboard, and we ask again later (max 2 asks, inside Instagram's 24 h window).
 const CC_YES = { en: "Yes, they called", ml: "അതെ, വിളിച്ചു" }, CC_NO = { en: "Not yet", ml: "ഇല്ല, വിളിച്ചില്ല" };
-const OWNER_NO = "944-786-7927";
 async function callCheck(env) {
   const hm = IST().getUTCHours() * 60 + IST().getUTCMinutes(); if (hm < 9 * 60 || hm > 21 * 60) return 0;
   const all = await kv(env, "leads", {}); const fu = await kv(env, "lead_fu", {}); const now = Date.now(); let n = 0, changed = false;
@@ -2335,7 +2326,7 @@ async function callCheckReply(env, uid, txt, meta) {
     await dashAlert(env, `✅ @${meta.username || uid} says the team called them. Lead marked "Talked". Update the result: ${await leadUrl(env, uid)}`);
   } else {
     L.notes = [...(L.notes || []), { t: at, note: "📵 Lead said on Instagram: no call yet" }].slice(-20);
-    reply = ml ? `ക്ഷമിക്കണം 🙏 ഞങ്ങൾ ഉടനെ വിളിക്കും. വേഗം സംസാരിക്കണമെങ്കിൽ നേരിട്ട് വിളിക്കൂ: 📞 ${OWNER_NO}` : `Sorry 🙏 We will call you soon. If you want to talk now, call us: 📞 ${OWNER_NO}`;
+    reply = ml ? "ക്ഷമിക്കണം 🙏 ഞങ്ങൾ ഉടനെ വിളിക്കും." : "Sorry 🙏 We will call you soon.";
     await dashAlert(env, `⚠️ LEAD NOT CALLED YET: @${meta.username || uid} (${L.phone}) says nobody called. Please call now. ${L.cc.asks >= 2 ? "This was the last check." : "I'll ask them again in 3 hours."}\n✅ Update: ${await leadUrl(env, uid)}`);
   }
   await kvPut(env, "leads", all); await sendDM(env, uid, reply); return reply;

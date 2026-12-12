@@ -21,7 +21,7 @@ def past_values(label, n=8):
 
 def performance(posts, ts, now, notes, issues):
     """5 Dec, owner: daily goal tracking and safe automatic optimisation, free AIs only (no Claude).
-    Goal (BlueShell, owner 11 Dec): at least 20 conversions (bookings marked Closed on the lead page) a month; at least 5 leads a day (150 a month), stretch 10 a day. Daily actions (all reversible): behind-target topics written first (bank/PRIORITY.json),
+    Goal (Digital Kada, owner 13 Dec): at least 10 conversions (projects marked Closed on the lead page) a month; about 4 leads a day (150 a month), stretch 10 a day. Daily actions (all reversible): behind-target topics written first (bank/PRIORITY.json),
     writing lessons refreshed when reach or watch time drops, and a free-AI diagnosis with today's focus."""
     import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import weekly_review as W
@@ -31,12 +31,12 @@ def performance(posts, ts, now, notes, issues):
     act = len({p.get("topic") for p in L(0, 30)}); goal = W.TARGET * max(1, act)
     proj = round(l7 * 30 / 7)
     goal = W.LEADS_TARGET
-    out.append(f"Leads: {l1} today, {l7} in 7 days, {l30} in 30 days. Lead goal {goal}/30 days (5 a day; stretch {W.LEADS_STRETCH}) (for {W.CONVERSIONS_TARGET} bookings). On the 7-day pace: ~{proj}/30 days = {proj * 100 // max(1, goal)}% of the lead goal.")
+    out.append(f"Leads: {l1} today, {l7} in 7 days, {l30} in 30 days. Lead goal {goal}/30 days (4 a day; stretch {W.LEADS_STRETCH}) (for {W.CONVERSIONS_TARGET} bookings). On the 7-day pace: ~{proj}/30 days = {proj * 100 // max(1, goal)}% of the lead goal.")
     try:
         oc = (get(B + "/public/insights") or {}).get("outcomes_by_topic") or {}
         closed = sum((v or {}).get("closed", 0) for v in oc.values()); allL = sum(sum((v or {}).values()) for v in oc.values())
         rate = f", close rate {closed * 100 // max(1, allL)}%" if allL else ""
-        out.insert(0, f"🎯 CONVERSIONS: {closed} of {W.CONVERSIONS_TARGET} this month{rate} (a booking counts when you tap Closed on the lead page)")
+        out.insert(0, f"🎯 CONVERSIONS: {closed} of {W.CONVERSIONS_TARGET} this month{rate} (a project counts when you tap Closed on the lead page)")
     except Exception as e: out.append(f"(conversion count failed: {str(e)[:80]})")
     def med(L_):
         r = sorted(p.get("reach") or 0 for p in L_ if p.get("reach") is not None); w = [p["avg_watch_s"] for p in L_ if p.get("avg_watch_s")]
@@ -83,7 +83,7 @@ def performance(posts, ts, now, notes, issues):
         pr = json.load(open(os.path.join(ROOT, "bank/PRIORITY.json")))
         try: les = open(os.path.join(ROOT, "bank/LESSONS.md")).read()[:800]
         except Exception: les = ""
-        q = ("Daily check of a faceless Instagram lead engine (Malayalam houseboat-trip awareness reels for Alappuzha, Kerala). Goal: at least 20 bookings (conversions) a month, fed by about 80 leads a month. "
+        q = ("Daily check of a faceless Instagram lead engine (Malayalam tech-tips reels for business owners: websites, apps, software, automation). Goal: at least 10 projects (conversions) a month, fed by about 120 leads a month. "
              "Numbers today:\n" + "\n".join(notes + out) + f"\n\nDaily history (one JSON row per day, oldest first; compare today with yesterday and the trend):\n{hist}\n\nTopic leads (30 d): {json.dumps(pr.get('leads', {}))}\n\nCurrent writing lessons:\n{les}\n\n"
              'Return JSON {"verdict": "on track" | "behind" | "off track", "why": one line that compares today with yesterday and the last days, "focus_topics": [up to 3 topic codes from the topic list that deserve extra scripts today], "today": one short line on what the system should focus on, "owner": one short line only if the owner must do something, else ""}. No prices, fees or promises.')
         o, prov, _ = ai_router.chat([{"role": "user", "content": q}], json_mode=True, max_tokens=800, temperature=0.2); o = o if isinstance(o, dict) else json.loads(o)
@@ -108,7 +108,7 @@ def main():
     last = [p for p in posts if now - ts(p) < day]
     kinds = collections.Counter(p.get("kind") for p in last)
     notes.append(f"Posts in the last 24 h: {len(last)} ({', '.join(f'{k} {v}' for k, v in kinds.most_common())})")
-    _age = (datetime.datetime.utcnow() - datetime.datetime(2026, 12, 11)).days   # BlueShell ramp: 10 / 20 / 30 / up to 44 a day
+    _age = (datetime.datetime.utcnow() - datetime.datetime(2026, 12, 14)).days   # Digital Kada ramp: 10 / 20 / 30 / up to 44 a day
     PER_DAY = 10 if _age < 7 else 20 if _age < 14 else 30 if _age < 21 else 44
     if _age >= 1 and len(last) < PER_DAY * 0.6: issues.append(f"only {len(last)} posts in the last 24 h (plan: {PER_DAY} a day)")
     judged = [p for p in posts if 2.5 * day < now - ts(p) < 5.5 * day and p.get("reach") is not None]

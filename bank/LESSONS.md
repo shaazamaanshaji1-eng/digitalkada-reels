@@ -1,1 +1,1 @@
-# LESSONS (BlueShell)
+# LESSONS.md (Digital Kada)

@@ -1,1 +1,1 @@
-# Refill progress (free-AI writer reads this)
+# REFILL_PROGRESS.md (Digital Kada)

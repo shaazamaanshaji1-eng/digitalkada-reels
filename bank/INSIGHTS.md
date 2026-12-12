@@ -1,1 +1,1 @@
-# INSIGHTS (BlueShell)
+# INSIGHTS.md (Digital Kada)

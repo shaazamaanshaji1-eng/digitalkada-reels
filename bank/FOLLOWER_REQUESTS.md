@@ -1,1 +1,1 @@
-# FOLLOWER_REQUESTS (BlueShell)
+# FOLLOWER_REQUESTS.md (Digital Kada)

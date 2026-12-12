@@ -52,9 +52,9 @@ SCHEMA = """{
 }
 Weights: 1.0 = no change, between 0.7 and 1.3. Leave out keys you have no evidence for."""
 
-RULES = ("You help run @blueshell_cruise, a houseboat trip Instagram page in Alappuzha (Malayalam reels). Goal: 20 bookings a month, "
-         "at least 5 leads a day. Leads and bookings matter most, then keyword comments and DMs, then shares and watch time, then reach. "
-         "You may NOT change these rules: no prices/offers/'free'/discounts, no boat licence or registration talk, no staff, reels only until 1,000 followers. "
+RULES = ("You help run @digital.kada, a Malayalam tech-tips Instagram page for business owners (websites, apps, software). Goal: 10 projects a month, "
+         "about 4 leads a day. Leads and projects matter most, then keyword comments and DMs, then shares and watch time, then reach. "
+         "You may NOT change these rules: no prices/offers/'free'/discounts, no promised results, no services we don't offer, no staff, reels only until 1,000 followers. "
          "Only propose changes the numbers support; small samples (under 5 posts) are not evidence.")
 
 def ask(name, msgs):

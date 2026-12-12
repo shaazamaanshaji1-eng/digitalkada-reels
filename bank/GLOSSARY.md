@@ -1,6 +1,8 @@
 # Glossary (plain words for the first mention)
-- ഷിക്കാര: a small boat for short rides on the canals
-- ഡേ ക്രൂയിസ്: a few hours on the water, back the same day
-- ഓവർനൈറ്റ്: cruise in the day, the boat stops for the night and you sleep on board
-- ഫിനിഷിംഗ് പോയിന്റ്: the usual houseboat boarding area in Alappuzha
-- വേമ്പനാട്: the big lake at Alappuzha
+- ഡൊമെയ്ൻ: the website's name, like yourshop.com
+- ഹോസ്റ്റിംഗ്: where the website lives on the internet
+- പിഡബ്ല്യുഎ: a website you can install on the phone like an app
+- യുഐ: how the screens look; യുഎക്സ്: how easy it is to use
+- സിആർഎം: one list of every enquiry and customer, with follow-up dates
+- പേയ്മെന്റ് ഗേറ്റ്‌വേ: the service that takes card / UPI payments online
+- ഡാഷ്ബോർഡ്: one screen with the business's daily numbers
