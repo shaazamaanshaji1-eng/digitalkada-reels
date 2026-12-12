@@ -1,4 +1,4 @@
-name = "blueshell-autopilot"
+name = "digitalkada-autopilot"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
@@ -14,10 +14,10 @@ id = "__KV_ID__"
 
 [vars]
 GRAPH = "https://graph.instagram.com/v24.0"
-IG_USER_ID = "17841407458182136"
-VERIFY_TOKEN = "bsc-verify-44tMJ19YSn"
+IG_USER_ID = "0"   # set after the Instagram token is generated
+VERIFY_TOKEN = "dkd-verify-zyurvT8a6h"
 OPS_KEY_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"   # set when the OPS_KEY secret is created
 OPS_KEY_MONITOR_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
 VOICE_KEY_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
-HOLD_POSTING = "0"   # old Val Town bot paused 11 Dec
-LIB_BASE = "https://shaazamaanshaji01-code.github.io/blueshell-reels"
+HOLD_POSTING = "1"   # held until the tech-page content is ready
+LIB_BASE = "https://shaazamaanshaji1-eng.github.io/digitalkada-reels"

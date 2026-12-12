@@ -58,7 +58,7 @@ health (stock, quota, failed jobs, AI providers), missed DMs and follow-up list.
 code calls discord() must send to the dashboard feed + push instead.
 
 ## Accounts (all on the BlueShell Gmail shaazamaanshaji01@gmail.com)
-GitHub shaazamaanshaji01-code (this repo, public). Cloudflare account 514d0ad0bad502d4d25d98c134bd9737 (subdomain set at first deploy).
+GitHub shaazamaanshaji01-code (this repo, public). Cloudflare account 4d4ea95a2b29a8f31486920d26a79caf (subdomain set at first deploy).
 Secrets present (11 Dec): GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, MISTRAL_API_KEY, NVIDIA_API_KEY, HF_TOKEN, CF_ACCOUNT_ID,
 CLOUDFLARE_API_TOKEN (also used for Workers AI; CF_AI_TOKEN falls back to it). Still needed: IG_TOKEN (after the worker is live),
 OPS_KEY. Workflows are parked in .github/workflows_off until the re-niche is finished and tested.
@@ -70,5 +70,5 @@ OPS_KEY. Workflows are parked in .github/workflows_off until the re-niche is fin
 - [x] dashboard + push instead of Discord (worker /dash, /dash/ingest for the Python jobs, /setup/links once with ADMIN_KEY)
 - [x] reels-only + ramp from go-live (KV start_day) + 1,000-follower format-test alert
 - [~] seed scripts: 29 duo3d reels (2+ per topic) on existing travel / home scenes, check_bank "bank OK" (11 Dec). New houseboat scenes (deck, jetty, canal, dining) still to render
-- [x] worker deployed (blueshell-autopilot.shaazamaanshaji01.workers.dev), dashboard claimed, Meta: policy links, Instagram-login permissions, webhook verified + subscription on, IG_TOKEN set and checked (blueshell_cruise), app Published (11 Dec)
+- [x] worker deployed (digitalkada-autopilot.digitalkada.workers.dev), dashboard claimed, Meta: policy links, Instagram-login permissions, webhook verified + subscription on, IG_TOKEN set and checked (blueshell_cruise), app Published (11 Dec)
 - [ ] pause the Val Town bot (owner to confirm), enable GitHub Pages + factory + writer + monitor workflows, set DISCORD_WEBHOOK = dashboard ingest URL, first reels, test from a second account

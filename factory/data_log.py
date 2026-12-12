@@ -1,7 +1,7 @@
 """Daily data log (11 Dec, owner): every post's numbers, every lead count, the slot report and the posting plan are saved
 to data/daily/<date>.json in git, so the monthly AI council (factory/council.py) can decide from real history, without Claude."""
 import json, os, urllib.request, datetime
-W = "https://blueshell-autopilot.shaazamaanshaji01.workers.dev"
+W = "https://digitalkada-autopilot.digitalkada.workers.dev"
 def get(path):
     with urllib.request.urlopen(urllib.request.Request(W + path, headers={"User-Agent": "blueshell-data-log"}), timeout=60) as r: return json.load(r)
 day = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")

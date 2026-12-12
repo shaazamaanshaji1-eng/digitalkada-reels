@@ -17,4 +17,4 @@ Backup account: if the main Claude account hits its usage limit, the same four t
 
 Starter prompt (replace TASK and the key):
     Setup (do this first, silently): run   umask 077; printf %s '<OPS KEY>' > ~/.rl_ops_key   . Never print, log or commit the key.
-    Then attach the GitHub repo shaazamaanshaji01-code/blueshell-reels with push access, clone it, git pull, and read ops/scheduled_tasks/TASK.md. Follow it exactly: it is the full instruction for this run.
+    Then attach the GitHub repo shaazamaanshaji1-eng/digitalkada-reels with push access, clone it, git pull, and read ops/scheduled_tasks/TASK.md. Follow it exactly: it is the full instruction for this run.

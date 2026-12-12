@@ -644,7 +644,7 @@ const srcLine = (t, ml) => SOURCES[t] ? (ml ? "\n\n📚 Official source: " : "\n
 let _upd = null;   // latest official changes found by rules_watch.py (bank/FACT_UPDATES.md), cached an hour
 async function factUpdates(env, topic) {
   try {
-    if (!_upd || Date.now() - _upd.t > 36e5) { const r = await fetch("https://raw.githubusercontent.com/shaazamaanshaji01-code/blueshell-reels/main/bank/FACT_UPDATES.md", { signal: AbortSignal.timeout(4000) }); if (r.ok) _upd = { t: Date.now(), x: await r.text() }; }
+    if (!_upd || Date.now() - _upd.t > 36e5) { const r = await fetch("https://raw.githubusercontent.com/shaazamaanshaji1-eng/digitalkada-reels/main/bank/FACT_UPDATES.md", { signal: AbortSignal.timeout(4000) }); if (r.ok) _upd = { t: Date.now(), x: await r.text() }; }
     const L = (_upd?.x || "").split("\n").filter(l => l.includes(`[${topic}]`));
     return L.length ? "\nLATEST OFFICIAL CHANGES (these override anything above that they contradict):\n" + L.slice(-8).join("\n") : "";
   } catch (e) { return ""; }
@@ -1653,7 +1653,7 @@ async function postKind(env, what, topic = "co") {
 
 // 5 Dec: one-off TEST STORY (owner asked): a reply-bait story ("reply START"), posted once at the hour most followers are online.
 // Replies arrive as DMs and go through the normal keyword bot (START = company-type guide). After ~23 h its numbers go to Discord.
-const TEST_STORY = { id: "test_start_1205", day: "2026-12-05", url: "https://raw.githubusercontent.com/shaazamaanshaji01-code/blueshell-reels/main/ops/stories/test_start_2026-12.jpg" };
+const TEST_STORY = { id: "test_start_1205", day: "2026-12-05", url: "https://raw.githubusercontent.com/shaazamaanshaji1-eng/digitalkada-reels/main/ops/stories/test_start_2026-12.jpg" };
 async function testStory(env) {
   const ts = TEST_STORY, k = "teststory:" + ts.id, now = Date.now(), ist = IST(), day = ist.toISOString().slice(0, 10);
   let st = await kv(env, k, null);
@@ -1697,7 +1697,7 @@ async function testStory(env) {
 // ---- reply stories (5 Dec, owner): after the test, one reply-bait story a day at 20:30 IST if people reply ----
 // Strong = 5+ replies or 3+ follows. Weak test -> one retest next day with the "name" design at 21:15; weak again -> off.
 // While on: designs rotate; each runs twice, then the best (replies + 2*follows per reach) gets 7 days in 10, others 3.
-const RS_BASE = "https://raw.githubusercontent.com/shaazamaanshaji01-code/blueshell-reels/main/ops/stories";
+const RS_BASE = "https://raw.githubusercontent.com/shaazamaanshaji1-eng/digitalkada-reels/main/ops/stories";
 const RS = [];   // reply-story designs: none yet (reels only until 1,000 followers)
 const rsStrong = m => (+m.replies || 0) >= 5 || (+m.follows || 0) >= 3;
 async function storyDecision(env, which, m) {
