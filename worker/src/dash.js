@@ -33,7 +33,7 @@ async function vapidJwt(env, aud) {
   const v = await vapid(env);
   const key = await crypto.subtle.importKey("jwk", v.priv, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
   const h = b64u(enc.encode(JSON.stringify({ typ: "JWT", alg: "ES256" })));
-  const p = b64u(enc.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: "mailto:shaazamaan@blueshellcruise.com" })));
+  const p = b64u(enc.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: "mailto:shaazamaanshaji1@gmail.com" })));
   const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, enc.encode(h + "." + p));
   return { jwt: `${h}.${p}.${b64u(sig)}`, pub: v.pub };
 }
@@ -93,7 +93,7 @@ export async function dashRoute(req, env, u, extra = {}) {
   }
   if (u.pathname === "/dash/sw.js") return new Response(SW, { headers: { "content-type": "text/javascript", "cache-control": "no-store" } });
   const ok = k && k === await dashKey(env);
-  if (u.pathname === "/dash/manifest.json") return new Response(JSON.stringify({ name: "BlueShell Dashboard", short_name: "BlueShell", start_url: `/dash?k=${k}`, display: "standalone", background_color: "#0b1d2a", theme_color: "#0f2a3c", icons: [{ src: "/dash/icon.svg", sizes: "any", type: "image/svg+xml" }] }), { headers: { "content-type": "application/manifest+json" } });
+  if (u.pathname === "/dash/manifest.json") return new Response(JSON.stringify({ name: "Digital Kada Dashboard", short_name: "Digital Kada", start_url: `/dash?k=${k}`, display: "standalone", background_color: "#0b1d2a", theme_color: "#0f2a3c", icons: [{ src: "/dash/icon.svg", sizes: "any", type: "image/svg+xml" }] }), { headers: { "content-type": "application/manifest+json" } });
   if (u.pathname === "/dash/icon.svg") return new Response(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#0f2a3c"/><path d="M14 58h68l-10 14H24z" fill="#7fd3ff"/><rect x="28" y="40" width="40" height="16" rx="3" fill="#e8f1f6"/><path d="M10 78q9-6 19 0t19 0 19 0 19 0" stroke="#1f8ac0" stroke-width="4" fill="none"/></svg>`, { headers: { "content-type": "image/svg+xml" } });
   if (!ok) return new Response("Link not valid.", { status: 403 });
   if (u.pathname === "/dash/feed") return new Response(JSON.stringify((await getJ(env, "dash_feed", [])).slice(0, 50)), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -122,7 +122,7 @@ export async function dashRoute(req, env, u, extra = {}) {
     return `<div class="card ${c}" data-k="${c}"><div class=hd><span class=tag>${lb}</span><span class=t>${ist(f.t)}</span></div><div class="tx${long ? " cl" : ""}">${linkify(f.text)}</div>${long ? `<button class=more onclick="const x=this.previousElementSibling;x.classList.toggle('cl');this.textContent=x.classList.contains('cl')?'Show more':'Show less'">Show more</button>` : ""}</div>`; }).join("");
   const pct = (a, b) => Math.max(0, Math.min(100, Math.round(100 * (a || 0) / (b || 1))));
   const st = (v, l, goal) => `<div class=st><b>${v ?? "–"}</b><span>${l}</span>${goal ? `<div class=bar><i style="width:${pct(v, goal)}%"></i></div>` : ""}</div>`;
-  return page("BlueShell Dashboard", `<header><img src="/dash/icon.svg" alt=""><h1>BlueShell<small>Instagram autopilot</small></h1><button class=ib onclick="location.reload()" aria-label="Refresh">⟳</button><button class=ib onclick="document.getElementById('m').showModal()" aria-label="Menu">⋯</button></header><main>
+  return page("Digital Kada Dashboard", `<header><img src="/dash/icon.svg" alt=""><h1>Digital Kada<small>Instagram autopilot</small></h1><button class=ib onclick="location.reload()" aria-label="Refresh">⟳</button><button class=ib onclick="document.getElementById('m').showModal()" aria-label="Menu">⋯</button></header><main>
 <div class=stats>${st(S.leadsToday, "Leads today (goal 5)", 5)}${st(S.leads30, "Leads, 30 days (goal 150)", 150)}${st(S.booked, "Bookings this month (goal 20)", 20)}${st(S.postedToday != null ? S.postedToday + (S.planToday ? " / " + S.planToday : "") : null, "Reels posted today")}</div>
 <div class=chips><button class="chip on" data-f=all>All</button><button class=chip data-f=lead>📞 Leads</button><button class=chip data-f=warn>⏰ Action</button><button class=chip data-f=prob>❗ Problems</button><button class=chip data-f=rep>📊 Reports</button></div>
 <div id=list>${items}</div><div class=empty id=em ${items ? "hidden" : ""}>Nothing here yet.<br>Leads, daily reports and alerts will show here.</div>
@@ -152,5 +152,5 @@ const SW = `self.addEventListener('install',e=>self.skipWaiting());self.addEvent
 async function key(){const c=await clients.matchAll({includeUncontrolled:true});for(const w of c){const m=new URL(w.url).searchParams.get('k');if(m)return m}return (await caches.open('bs').then(c=>c.match('k')).then(r=>r&&r.text()))||''}
 self.addEventListener('message',e=>{if(e.data&&e.data.k)caches.open('bs').then(c=>c.put('k',new Response(e.data.k)))});
 self.addEventListener('push',e=>e.waitUntil((async()=>{let body='New update on your dashboard';try{const k=await key();const f=await (await fetch('/dash/feed?k='+k)).json();if(f[0])body=f[0].text.slice(0,180)}catch(x){}
-await self.registration.showNotification('BlueShell',{body,icon:'/dash/icon.svg',badge:'/dash/icon.svg',tag:'bs',renotify:true,data:{}})})()));
+await self.registration.showNotification('Digital Kada',{body,icon:'/dash/icon.svg',badge:'/dash/icon.svg',tag:'bs',renotify:true,data:{}})})()));
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{const k=await key();const c=await clients.matchAll({type:'window'});if(c[0])return c[0].focus();return clients.openWindow('/dash?k='+k)})())});`;
