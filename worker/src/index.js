@@ -1497,7 +1497,7 @@ async function handleWebhook(env, body) {
       if (ch.value.from?.id && !VOICE_TEST.has(who) && !(await claimOnce(env, `kwc:${ch.value.from.id}:${ch.value.media?.id}:${kw}`, 86400))) { await log(env, `@${who} repeated ${kw} on the same post: answered once`); continue; }
       try {
         // Until Meta lets the app read incoming DMs (flag dm_inbound), the one private reply carries the whole resource + the callback form.
-        const inbound = await env.STATE.get("dm_inbound");
+        const inbound = (await env.STATE.get("dm_inbound")) !== "0";   // 13 Dec: on by default (comment -> opener, language, follow check, then guide)
         let hook = "", point = ""; try { const mf = await manifest(env); const it = [...(mf.items || []), ...(mf.carousels || []), ...(mf.posters || [])].find(i => i.id === item); hook = (it?.caption || "").split("\n")[0].replace(/["“”]/g, "").trim(); point = it?.point || ""; } catch (e0) {}
         const mlc = /[\u0D00-\u0D7F]/.test(ch.value.text);   // comment written in Malayalam script: Malayalam opener (the guide itself is English)
         const r = inbound ? await sendMsg(env, { comment_id: ch.value.id }, (mlc ? KEYWORD_OPENER_ML : KEYWORD_OPENER[kw]) + "\n\nEnglish or Malayalam? 👇\nഇംഗ്ലീഷ് വേണോ മലയാളം വേണോ?", LANG_BTNS)
