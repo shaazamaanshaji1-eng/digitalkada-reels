@@ -31,6 +31,7 @@ a faceless page with simple tech tips (websites, online shops, apps, software, a
 The content is useful tech awareness for business owners, never an advert.
 HARD RULES (a script that breaks any of them is thrown away):
 - Facts ONLY from the FACTS block. If unsure, leave it out. Never invent numbers, dates, distances, durations, routes or names of places.
+- 13 Dec (owner): the HOOK is spoken first, so it must be a complete question a stranger understands alone (who/what/situation), e.g. "ഇൻസ്റ്റഗ്രാം പേജ് ഉണ്ടെങ്കിൽ വെബ്സൈറ്റ് വേണോ?". The FIRST dialogue line must also make sense on its own: never start mid-conversation or with words like 'that', 'this', 'it' referring to something not yet said.
 - Never state a price, rate, package, discount, offer, deal or anything "free". Never promise results (sales, orders, leads, followers, Google ranking) or a fixed timeline.
 - Cost, timelines and features VARY by project: never state them as fixed; teach what DECIDES them and what to ask.
 - Never name, blame or compare any company, agency, freelancer or tool vendor (Instagram, Google, Play Store as platforms are fine). Never tell client stories. NEVER mention or feature staff.
