@@ -607,7 +607,9 @@ async function botReply(env, thread, topic = "co", lang = "en") {   // topic "le
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN + UPD }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
     const t = noNumber(wholeSentences((r.response || "").trim())); if (t && !(lang === "ml" && BOOKISH_ML.test(t))) return t;   // stiff Malayalam: use the hand-written fallback instead   // 29 Nov: never send a cut-off reply
-  } catch (e) { await log(env, `AI unavailable, using fallback: ${String(e.message).slice(0, 80)}`); }
+  } catch (e) { await log(env, `Workers AI unavailable, trying Gemini: ${String(e.message).slice(0, 80)}`); }
+  { const g = noNumber(wholeSentences(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE[lang] + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN + UPD, thread))); if (g) return g; }   // 13 Dec: Gemini backup so the chat never drops to canned replies
+  await log(env, "AI unavailable (Workers AI + Gemini), using fallback");
   return fallbackReply(thread, topic, lang);
 }
 const BTN = new RegExp("^(english|മലയാളം|follow ചെയ്തു ✅|something else|yes,? send it|send it again|" + [CO, ...Object.values(NEWT)].flatMap(c => c.next).map(x => x.toLowerCase().replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("|") + ")\\s*$", "i");
@@ -1411,7 +1413,8 @@ async function handleWebhook(env, body) {
       }
       if (meta.pending_kw && KEYWORD_REPLY[meta.pending_kw]) {
         // soft follow gate: ask to follow, re-check when they say they did, and after two tries send it anyway (never block a lead)
-        if (prof.follows === false && (meta.follow_asks || 0) < 2 && !meta.served) {
+        if (meta.fa_kw !== meta.pending_kw) { meta.fa_kw = meta.pending_kw; meta.follow_asks = 0; }   // 13 Dec (owner): follow check for EVERY keyword, not only the first one
+        if (prof.follows === false && (meta.follow_asks || 0) < 2 && !(meta.served_kw?.[meta.pending_kw])) {
           meta.follow_asks = (meta.follow_asks || 0) + 1;
           reply = lang === "ml" ? (meta.follow_asks === 1 ? FOLLOW_ASK_ML : FOLLOW_RECHECK_ML) : (meta.follow_asks === 1 ? FOLLOW_ASK : FOLLOW_RECHECK); buttons = [lang === "ml" ? "Follow ചെയ്തു ✅" : "I've followed ✅"];
           await log(env, `follow check @${meta.username || uid}: not following (ask ${meta.follow_asks})`);
