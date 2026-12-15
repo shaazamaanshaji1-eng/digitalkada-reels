@@ -1,0 +1,29 @@
+# care: written by a free AI (gemini / gemini-3-flash-preview) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
+desk = _h.desk
+
+duo('dmd067', 'domain_lost', 'B', 'office', 'ഡൊമെയ്ൻ മറ്റൊരാളുടെ പേരിലായാൽ\nഎന്ത് സംഭവിക്കും?', [('A', 'wide', 'രാഹുലേ, നമ്മുടെ വെബ്സൈറ്റ് ഡൊമെയ്ൻ ഡെവലപ്പർ തന്റെ പേഴ്സണൽ മെയിലിലാണ് എടുത്തത് എന്ന് പറഞ്ഞു.'), ('V', 'V', 'നേഹേ, അത് വലിയൊരു റിസ്ക് ആണ്. ഡൊമെയ്ൻ എപ്പോഴും ബിസിനസ് ഉടമയുടെ മെയിലിൽ തന്നെയായിരിക്കണം.'), ('A', 'A', 'അതുകൊണ്ട് എന്തെങ്കിലും പ്രശ്നമുണ്ടോ? സൈറ്റ് ഇപ്പോൾ വർക്ക് ചെയ്യുന്നുണ്ടല്ലോ.'), ('V', 'wide', 'നാളെ ഡെവലപ്പറെ കോൺടാക്ട് ചെയ്യാൻ പറ്റാതായാൽ നിങ്ങളുടെ ബ്രാൻഡ് പേര് നിങ്ങൾക്ക് നഷ്ടമാകും.'), ('V', 'V', 'ഡൊമെയ്ൻ കൺട്രോൾ പാനൽ ആക്സസ് നിങ്ങളുടെ സ്വന്തം ഇമെയിൽ ഐഡിയിൽ തന്നെ വാങ്ങി വെക്കണം.'), ('A', 'wide', 'ശരിയാണ്, ഉടനെ തന്നെ അത് എന്റെ മെയിലിലേക്ക് മാറ്റാൻ പറയാം.')],
+ 'ഡൊമെയ്ൻ ഓണർഷിപ്പ്\nനിങ്ങളുടെ പേരിലാക്കുക', topics.CTAS['care'][0], theme='faq',
+ cap_ml='കേരളത്തിലെ ബിസിനസ് ഉടമകൾ ശ്രദ്ധിക്കാൻ. നിങ്ങളുടെ വെബ്സൈറ്റ് ഡൊമെയ്ൻ നിങ്ങളുടെ സ്വന്തം ഇമെയിൽ വിലാസത്തിൽ തന്നെയാണോ എന്ന് ഉറപ്പുവരുത്തുക. അല്ലെങ്കിൽ ഭാവിയിൽ ബ്രാൻഡ് പേര് നഷ്ടപ്പെടാൻ സാധ്യതയുണ്ട്. ഡൊമെയ്ൻ നിയന്ത്രണം എങ്ങനെ സ്വന്തമാക്കാം?',
+ cap_en='Is your website domain in your name? Ensure your domain is registered under your business email to avoid losing control of your brand name in the future. Have you checked your ownership yet?',
+ cap_mg='Ningalude website domain swantham peril aano? Domain ownership eppozhum business owner-ude peril aayirikkanam. Ithu engane check cheyyam ennu ariyo?')
+
+duo('dmd068', 'email_problem', 'A', 'shop', 'ജിമെയിൽ ഐഡി ഉപയോഗിച്ച്\nബിസിനസ് ചെയ്യാമോ?', [('A', 'wide', 'സുരേഷേ, ഷോപ്പിലെ കാര്യങ്ങൾക്കും ഓർഡറുകൾക്കും ഇപ്പോഴും സാധാരണ ജിമെയിൽ ആണ് ഉപയോഗിക്കുന്നത്.'), ('V', 'V', 'ബിനൂ, പ്രൊഫഷണൽ ബിസിനസ് ഇമെയിൽ ഉപയോഗിക്കുന്നതാണ് വിശ്വാസ്യത കൂട്ടാൻ എപ്പോഴും നല്ലത്.'), ('A', 'A', 'അതായത് പേരിനൊപ്പം നമ്മുടെ ഷോപ്പിന്റെ പേരും വരുന്ന ഇമെയിൽ അല്ലേ?'), ('V', 'wide', 'അതെ, ഇൻഫോ അറ്റ് യുവർ ബിസിനസ് ഡോട്ട് കോം എന്ന രീതിയിലുള്ള ഇമെയിൽ ഐഡികൾ.'), ('V', 'V', 'കസ്റ്റമേഴ്സിന് അയക്കുന്ന കൊട്ടേഷനുകളും ഇൻവോയ്സുകളും കൂടുതൽ ഒഫീഷ്യൽ ആയി തോന്നും.'), ('A', 'wide', 'സത്യമാണ്, വലിയ കമ്പനികൾ എല്ലാം അങ്ങനെയാണല്ലോ ചെയ്യുന്നത്.')],
+ 'ബിസിനസ് ഇമെയിൽ\nവിശ്വാസ്യത വർദ്ധിപ്പിക്കും', topics.CTAS['care'][0], theme='crm',
+ cap_ml='നിങ്ങളുടെ ബിസിനസ് ആശയവിനിമയങ്ങൾ കൂടുതൽ പ്രൊഫഷണൽ ആക്കാൻ ബിസിനസ് ഇമെയിൽ സഹായിക്കും. സാധാരണ ജിമെയിൽ ഐഡിക്ക് പകരം സ്വന്തം ഡൊമെയ്ൻ ഉള്ള ഇമെയിൽ ഉപയോഗിച്ചു തുടങ്ങൂ. ഇതിനെക്കുറിച്ച് കൂടുതൽ അറിയണോ?',
+ cap_en='Upgrade your business communication with a professional email address. Using a custom domain email builds better trust with your customers than a regular Gmail. Ready to look more professional?',
+ cap_mg='Business karyangal professionally cheyyan oru business email ID undakirikkali. Ningalude brand name ulla email eppozhum nallathallle? Enthanu ithinte gunangal?')
+
+duo('dmd069', 'old_website', 'A', 'cafe', 'വെബ്സൈറ്റ് ബാക്ക്അപ്പ്\nഎടുക്കാൻ മറന്നോ?', [('A', 'wide', 'റോഷാ, കഴിഞ്ഞ ദിവസം ഹോസ്റ്റിംഗിൽ എന്തോ എറർ വന്നു സൈറ്റ് മൊത്തം ഡൗൺ ആയിപ്പോയി.'), ('V', 'V', 'ആൽവിനേ, നിങ്ങളുടെ കയ്യിൽ വെബ്സൈറ്റിന്റെ ലേറ്റസ്റ്റ് ബാക്ക്അപ്പ് ഫയലുകൾ ഉണ്ടോ?'), ('A', 'A', 'അതിനെക്കുറിച്ച് ഞാൻ ഇതുവരെ ചിന്തിച്ചിട്ടില്ല, ഡെവലപ്പർ എടുക്കുന്നുണ്ടാകില്ലേ?'), ('V', 'wide', 'മിക്കവാറും ഉണ്ടാകും, പക്ഷെ ഒരു കോപ്പി നിങ്ങളുടെ കയ്യിലും സൂക്ഷിക്കുന്നത് എപ്പോഴും സുരക്ഷിതമാണ്.'), ('V', 'V', 'സൈറ്റ് ഹാക്ക് ചെയ്യപ്പെട്ടാലോ സെർവർ കംപ്ലൈന്റ് ആയാലോ ഈ ബാക്ക്അപ്പ് ഉണ്ടെങ്കിൽ പെട്ടെന്ന് റീസ്റ്റോർ ചെയ്യാം.'), ('A', 'wide', 'ഇനി മുതൽ ആഴ്ചയിൽ ഒരിക്കൽ ബാക്ക്അപ്പ് ചോദിച്ചു വാങ്ങണം.')],
+ 'വെബ്സൈറ്റ് ബാക്ക്അപ്പ്\nകൈവശം വെക്കുക', topics.CTAS['care'][0], theme='new',
+ cap_ml='നിങ്ങളുടെ വെബ്സൈറ്റ് സുരക്ഷിതമാണോ? സൈറ്റ് ഫയലുകളുടെയും ഡാറ്റയുടെയും ഒരു ബാക്ക്അപ്പ് കോപ്പി എപ്പോഴും നിങ്ങളുടെ പക്കൽ സൂക്ഷിക്കുക. അപ്രതീക്ഷിത തകരാറുകൾ സംഭവിച്ചാൽ ഇത് നിങ്ങളെ സഹായിക്കും. ബാക്ക്അപ്പ് എങ്ങനെ എടുക്കാം?',
+ cap_en="Don't lose your website data! Always keep a recent backup of your website files and database. This ensures you can quickly restore your site if anything goes wrong. Do you have your backup ready?",
+ cap_mg='Website backup kayyil undo? Server complaints vannal site nashtappedathirikkaan backup nirbandhamanu. Ningal backup edukkunnundo?')
+
+duo('dmt071', 'new_business', 'A', 'teashop', '3 കാര്യം: ഡൊമെയ്ൻ\nതിരഞ്ഞെടുക്കുമ്പോൾ', [('A', 'wide', 'വിഷ്ണൂ, പുതിയ ബിസിനസിന് വേണ്ടി ഒരു വെബ്സൈറ്റ് പേര് ആലോചിക്കുകയാണ്.'), ('V', 'V', 'അനൂ, ഡൊമെയ്ൻ തിരഞ്ഞെടുക്കുമ്പോൾ പ്രധാനമായും മൂന്ന് കാര്യങ്ങൾ ശ്രദ്ധിക്കണം.'), ('A', 'A', 'ഏതൊക്കെയാണത്?'), ('V', 'wide', 'ഒന്ന്, പേര് ലളിതവും ഓർത്തിരിക്കാൻ എളുപ്പമുള്ളതും ആയിരിക്കണം. സ്പെല്ലിംഗ് കൺഫ്യൂഷൻ ഒഴിവാക്കാം.'), ('V', 'V', 'രണ്ട്, സാധിക്കുമെങ്കിൽ ഡോട്ട് കോം അല്ലെങ്കിൽ ഡോട്ട് ഇൻ തന്നെ നോക്കുക.'), ('V', 'V', 'മൂന്ന്, നിങ്ങളുടെ ബ്രാൻഡ് പേര് തന്നെ ഡൊമെയ്ൻ ആയി കിട്ടുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക.'), ('A', 'wide', 'നല്ല ടിപ്സ്, ഞാൻ ഇതനുസരിച്ച് ഒന്നുകൂടി നോക്കട്ടെ.')],
+ 'ലളിതമായ പേര്\nബ്രാൻഡിന് നല്ലത്', topics.CTAS['care'][0], theme='tip',
+ cap_ml='നിങ്ങളുടെ ബിസിനസ് വെബ്സൈറ്റിനായി മികച്ചൊരു പേര് കണ്ടെത്താൻ ഈ 3 കാര്യങ്ങൾ ശ്രദ്ധിക്കൂ. എളുപ്പത്തിൽ ഓർത്തിരിക്കാവുന്നതും ബ്രാൻഡിന് അനുയോജ്യവുമായ ഡൊമെയ്ൻ എങ്ങനെ തിരഞ്ഞെടുക്കാം? നിങ്ങളുടെ സംശയങ്ങൾ താഴെ ചോദിക്കൂ.',
+ cap_en='Choosing the right domain name is crucial for your business. Follow these 3 tips to pick a name that is easy to remember and professional. Need help finding a perfect domain?',
+ cap_mg='Nalla oru domain name engane thiranjedukkam? Ee 3 karyangal shraddhichal nalloru website name kandetham. Ningalude domain name select cheytho?')
