@@ -76,7 +76,7 @@ async function reelMaxPlan(env, day) {
   // BlueShell (owner, 11 Dec): reels only, ramp from go-live (KV start_day, set on the first posting day) to Instagram's real limit.
   let sd = await env.STATE.get("start_day"); if (!sd) { sd = day; await env.STATE.put("start_day", sd); }
   const age = Math.floor((Date.parse(day) - Date.parse(sd)) / 86400e3);
-  let total = age < 3 ? 25 : age < 6 ? 50 : 100;   // 13 Dec (owner): faster ramp 25 -> 50 -> the limit (was 10/20/30 weekly)   // 100 = "as many as the limit allows" (cut to the quota below)
+  let total = 95;   // 15 Dec (owner): no ramp, at least 95 a day from day one like Rejectionlist (still cut to Instagram's live quota below)   // 100 = "as many as the limit allows" (cut to the quota below)
   // 29 Nov night: size the day from Instagram's REAL limit (content_publishing_limit quota_total: 50 since 28 Nov, was 100).
   // reel_cap 21 was set only because of the 50 limit, so it is ignored automatically on days Instagram allows 100 again.
   let qt = 100; try { const r0 = await graph(env, `${env.IG_USER_ID}/content_publishing_limit`, { fields: "config" }, "GET"); qt = +(r0.data?.[0]?.config?.quota_total || 100); } catch (e) {}
@@ -1902,7 +1902,14 @@ export default {
     if (u.pathname === "/webhook" && req.method === "GET") {
       return u.searchParams.get("hub.verify_token") === env.VERIFY_TOKEN ? new Response(u.searchParams.get("hub.challenge")) : new Response("no", { status: 403 });
     }
-    if (u.pathname === "/webhook" && req.method === "POST") { const b = await req.json(); ctx.waitUntil(handleWebhook(env, b).catch(e => log(env, `webhook ERROR ${e.message}`))); return new Response("ok"); }
+    if (u.pathname === "/webhook" && req.method === "POST") { const b = await req.json();
+      // 15 Dec (owner): @samrambham_kerala shares this Meta app (its own new app could not be published). Its events are passed on
+      // untouched to the samrambham worker; Digital Kada only handles its own account.
+      const FWD = { "17841451870905649": "https://samrambham-autopilot.samrambham.workers.dev/webhook" };
+      const mine = (b.entry || []).filter(e => !FWD[e.id]), other = (b.entry || []).filter(e => FWD[e.id]);
+      for (const e of other) ctx.waitUntil(fetch(FWD[e.id], { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...b, entry: [e] }) }).catch(() => {}));
+      if (mine.length || !b.entry) ctx.waitUntil(handleWebhook(env, { ...b, entry: mine.length ? mine : b.entry }).catch(e => log(env, `webhook ERROR ${e.message}`)));
+      return new Response("ok"); }
     // Owner's DM voice clips (5 Dec). The recorder page uploads here with the owner key; Instagram fetches /voice/<name> publicly.
     // Names: v1_welcome_ml ... v7_checkin_en (raw take) and the same + "_final" (cleaned by Claude, what the bot sends).
     if (u.pathname === "/rec") return new Response(RECORDER, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
