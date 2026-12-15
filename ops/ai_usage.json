@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "calls": {"gemini": 400, "groq": 63, "openrouter": 1}, "fails": {"openrouter": 909, "gemini": 328, "groq": 635, "cloudflare": 637}}
+{"day": "2026-12-15", "calls": {"gemini": 400, "groq": 64, "openrouter": 1}, "fails": {"openrouter": 924, "gemini": 328, "groq": 649, "cloudflare": 651}}
