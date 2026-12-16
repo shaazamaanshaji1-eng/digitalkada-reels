@@ -2,12 +2,20 @@
  "month": "last 30 days",
  "pace": 8,
  "behind": [
-  "shop"
+  "shop",
+  "insta",
+  "fix",
+  "book"
  ],
  "leads": {
-  "shop": 0
+  "shop": 0,
+  "insta": 0,
+  "fix": 0,
+  "book": 0
  },
  "focus_today": [
-  "shop"
+  "shop",
+  "insta",
+  "fix"
  ]
 }
