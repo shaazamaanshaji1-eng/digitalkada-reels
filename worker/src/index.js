@@ -1906,7 +1906,8 @@ export default {
       // 15 Dec (owner): @samrambham_kerala shares this Meta app (its own new app could not be published). Its events are passed on
       // untouched to the samrambham worker; Digital Kada only handles its own account.
       const FWD = { "17841451870905649": "https://samrambham-autopilot.samrambham.workers.dev/webhook",
-        "17841458983734609": "https://artpaisa-autopilot.artpaisa-kerala.workers.dev/webhook" };   // 16 Dec: @artpaisa.kerala shares this app too
+        "17841458983734609": "https://artpaisa-autopilot.artpaisa-kerala.workers.dev/webhook",
+        "17841423923166547": "https://sammanam-autopilot.sammanam-kerala.workers.dev/webhook" };   // 16 Dec: @sammanam.kerala shares this app too   // 16 Dec: @artpaisa.kerala shares this app too
       const mine = (b.entry || []).filter(e => !FWD[e.id]), other = (b.entry || []).filter(e => FWD[e.id]);
       for (const e of other) ctx.waitUntil(fetch(FWD[e.id], { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...b, entry: [e] }) }).catch(() => {}));
       if (mine.length || !b.entry) ctx.waitUntil(handleWebhook(env, { ...b, entry: mine.length ? mine : b.entry }).catch(e => log(env, `webhook ERROR ${e.message}`)));
