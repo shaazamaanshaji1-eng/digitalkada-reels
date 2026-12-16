@@ -1,0 +1,23 @@
+# fix: written by a free AI (gemini / gemini-3.5-flash) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
+desk = _h.desk
+
+duo('fxd072', 'no_mobile_view', 'B', 'shop', 'മൊബൈലിൽ വെബ്സൈറ്റ് കാണാൻ പാടാണോ?', [('A', 'wide', 'സുരേഷേ, കമ്പ്യൂട്ടറിൽ കാണുന്ന സൈറ്റ് ഫോണിൽ നോക്കുമ്പോൾ എഴുത്തുകൾ മാറിപ്പോകുന്നു.'), ('V', 'V', 'ബിനൂ, ഫോണിന്റെ സ്ക്രീനിന് അനുസരിച്ച് വെബ്സൈറ്റ് മാറുന്നില്ലെങ്കിൽ അത് വലിയ പ്രശ്നമാണ്.'), ('A', 'A', 'മൊബൈലിൽ ശരിയായി കണ്ടില്ലെങ്കിൽ എന്താണ് കുഴപ്പം?'), ('V', 'wide', 'ഇപ്പോൾ ഭൂരിഭാഗം ആളുകളും ഫോണിലൂടെയാണ് വെബ്സൈറ്റ് കാണുന്നത്.'), ('V', 'V', 'മൊബൈൽ ഫ്രണ്ട്ലി അല്ലെങ്കിൽ ഉപഭോക്താക്കൾക്ക് വിവരങ്ങൾ വായിക്കാനും സാധിക്കില്ല.'), ('A', 'wide', 'എന്നാൽ മൊബൈൽ ഡിസൈൻ ഉടൻ ശരിയാക്കണം.')],
+ 'മൊബൈൽ കാഴ്ച\nപ്രധാനമാണ്', topics.CTAS['fix'][0], theme='crm',
+ cap_ml='നിങ്ങളുടെ വെബ്സൈറ്റ് മൊബൈൽ ഫോണിൽ ശരിയായി കാണുന്നുണ്ടോ? ഭൂരിഭാഗം ആളുകളും മൊബൈൽ വഴിയാണ് വെബ്സൈറ്റ് സന്ദർശിക്കുന്നത്. സ്ക്രീൻ സൈസ് അനുസരിച്ച് സൈറ്റ് മാറിയില്ലെങ്കിൽ ഉപഭോക്താക്കൾക്ക് വിവരങ്ങൾ വ്യക്തമാകില്ല. നിങ്ങളുടെ സൈറ്റ് മൊബൈൽ ഫ്രണ്ട്ലി ആണോ?',
+ cap_en='Does your website load properly on mobile devices? Most visitors access sites through smartphones. If your layout fails to adapt to small screens, customers will struggle to read your content. Is your site fully mobile friendly?',
+ cap_mg='Ningalude website mobile phone-il shariyaayi kaanunnundo? Bhooribhaagam aalukalum mobile vazhiyaanu site kaanunnath. Screen size-in anusarichu site maarillenkil customers-inu details vayikkaan pattilla. Ningalude site mobile friendly aano?')
+
+duo('fxd075', 'old_website', 'A', 'gulfoffice', 'ഡെവലപ്പർ പോയാൽ അഡ്മിൻ ലോഗിൻ കിട്ടുമോ?', [('A', 'wide', 'ആസിഫേ, സൈറ്റ് ചെയ്ത ആളുമായി ബന്ധമില്ല, ലോഗിൻ വിവരങ്ങൾ കിട്ടുന്നില്ല.'), ('V', 'V', 'ഷഹാനേ, ഡൊമെയ്നും അഡ്മിൻ ലോഗിനും നിങ്ങളുടെ സ്വന്തം മെയിൽ ഐഡിയിൽ ആയിരിക്കണം.'), ('A', 'A', 'അക്സസ് സ്വന്തമായി ഇല്ലെങ്കിൽ എന്ത് സംഭവിക്കും?'), ('V', 'wide', 'സൈറ്റിൽ മാറ്റങ്ങൾ വരുത്താനോ അപ്\u200cഡേറ്റ് ചെയ്യാനോ സാധിക്കാതെ വരും.'), ('V', 'V', 'ഡൊമെയ്ൻ പുതുക്കാൻ കഴിഞ്ഞില്ലെങ്കിൽ വെബ്സൈറ്റ് പൂർണ്ണമായി നഷ്ടപ്പെടാം.'), ('A', 'wide', 'ഉടനെ ഡൊമെയ്ൻ ലോഗിൻ എന്റെ പേരിലാക്കാം.')],
+ 'ഡൊമെയ്ൻ ലോഗിൻ\nകയ്യിൽ കരുതുക', topics.CTAS['fix'][0], theme='crm',
+ cap_ml='നിങ്ങളുടെ വെബ്സൈറ്റിന്റെ ഡൊമെയ്നും അഡ്മിൻ ലോഗിൻ വിവരങ്ങളും നിങ്ങളുടെ കൈവശമുണ്ടോ? ഡെവലപ്പർ മാറിപ്പോയാലും അക്സസ് സ്വന്തമായി ഉണ്ടെങ്കിൽ സൈറ്റ് സുരക്ഷിതമായിരിക്കും. ബിസിനസ് വിവരങ്ങളുടെ നിയന്ത്രണം എപ്പോഴും സ്വന്തം ഇമെയിലിൽ സൂക്ഷിക്കുക. നിങ്ങളുടെ ലോഗിൻ നിങ്ങളുടെ കയ്യിലുണ്ടോ?',
+ cap_en='Do you own your website domain and admin login credentials? Having full access under your own email ensures safety even if developers change. Always maintain complete control over your business digital assets. Do you have your admin login?',
+ cap_mg='Ningalude website domain-um admin login details-um kayyil undo? Developer maariyaalum access swantham mail-il undenkil site safe aanu. Business details-inte control eppozhum kayyil sookshikkuka. Ningalude login kayyil undo?')
+
+duo('fxd076', 'slow_website', 'A', 'teashop', 'ഫോൺ നമ്പർ മാറ്റാൻ സൈറ്റിൽ ലോഗിൻ വേണോ?', [('A', 'wide', 'വിഷ്ണൂ, വെബ്സൈറ്റിലെ പഴയ ഫോൺ നമ്പർ ഒന്ന് മാറ്റണം.'), ('V', 'V', 'അനൂ, സൈറ്റ് അഡ്മിൻ ലോഗിനും കോൺടാക്റ്റ് ഫോമും വർക്ക് ചെയ്യുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക.'), ('A', 'A', 'ഫോൺ നമ്പർ മാത്രം മാറിയാൽ മതിയോ?'), ('V', 'wide', 'തെറ്റായ അഡ്രസ്സും പഴയ ഫോൺ നമ്പറും ഉപഭോക്താക്കളെ തെറ്റിദ്ധരിപ്പിക്കും.'), ('V', 'V', 'കോൺടാക്റ്റ് ഫോം വഴി വരുന്ന മെയിലുകൾ നിങ്ങൾക്ക് കിട്ടുന്നുണ്ടോ എന്ന് ചെക്ക് ചെയ്യണം.'), ('A', 'wide', 'ഇപ്പോൾ തന്നെ ഫോൺ നമ്പറും അഡ്രസ്സും ശരിയാക്കാം.')],
+ 'ബിസിനസ് നടത്തുന്ന\nകൂട്ടുകാരന് അയക്കൂ', topics.CTAS['fix'][0], theme='faq',
+ cap_ml='വെബ്സൈറ്റിലെ ഫോൺ നമ്പറും വിലാസവും കൃത്യമാണോ എന്ന് പരിശോധിക്കൂ. കോൺടാക്റ്റ് ഫോം വഴി ഉപഭോക്താക്കൾ അയക്കുന്ന സന്ദേശങ്ങൾ ലഭിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കണം. കൃത്യമല്ലാത്ത വിവരങ്ങൾ ബിസിനസ് അവസരങ്ങൾ നഷ്ടപ്പെടുത്തും. ഈ വിഷയം അറിയേണ്ട ബിസിനസ് ചെയ്യുന്ന കൂട്ടുകാരന് അയച്ചു കൊടുക്കൂ.',
+ cap_en='Check if your website phone number and address are completely updated. Make sure test messages from your contact form reach your inbox properly. Outdated contact info leads to lost business opportunities. Share this reel with a friend who runs a business.',
+ cap_mg='Website-ile phone number-um address-um krithyamaano enn check cheyyu. Contact form vazhi customers ayakkunna messages kittunnundenn urappaakkuka. Pazhaya details business opportunities nashtappeduthum. Ee visayam ariyenda business cheyyunna koottukaaranu ayachu kodukkoo.')
