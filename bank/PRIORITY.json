@@ -4,14 +4,14 @@
  "behind": [
   "shop",
   "insta",
-  "app",
+  "crm",
   "pwa",
+  "app",
   "soft",
   "uiux",
   "fix",
   "book",
   "aic",
-  "crm",
   "qr",
   "care"
  ],
@@ -32,6 +32,6 @@
  "focus_today": [
   "shop",
   "insta",
-  "app"
+  "crm"
  ]
 }
