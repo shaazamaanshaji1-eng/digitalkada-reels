@@ -1,0 +1,11 @@
+# care: written by a free AI (gemini / gemini-3.5-flash-lite) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
+desk = _h.desk
+
+duo('dmd135', 'new_business', 'A', 'teashop', 'വെബ്സൈറ്റ് ചെലവ് എങ്ങനെ തീരുമാനിക്കാം?', [('A', 'wide', 'വിഷ്ണൂ, വെബ്സൈറ്റ് ചെലവ് എങ്ങനെ തീരുമാനിക്കാം?'), ('V', 'V', 'അനൂ, പേജുകളുടെ എണ്ണവും ഫീച്ചറുകളും നോക്കണം.'), ('A', 'A', 'എല്ലാവർക്കും ഒരേ വിലയാണോ?'), ('V', 'wide', 'അല്ല, ആവശ്യങ്ങൾക്കനുസരിച്ച് മാറും.'), ('V', 'V', 'ഹോസ്റ്റിംഗ് തുകയും വേറെ വരും.'), ('A', 'wide', 'ഞാൻ എന്റെ ആവശ്യങ്ങൾ പറയാം.')],
+ 'ആവശ്യങ്ങൾ നോക്കി\nതീരുമാനിക്കുക.', topics.CTAS['care'][0], theme='crm',
+ cap_ml='വെബ്സൈറ്റ് ചെലവും സമയവും ഓരോ പ്രൊജക്റ്റിന്റെയും ആവശ്യങ്ങൾ അനുസരിച്ച് മാറും.',
+ cap_en='Cost and timeline vary based on project requirements.',
+ cap_mg='Website cost features anusarichu maarum.')
