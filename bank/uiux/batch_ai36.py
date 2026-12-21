@@ -1,0 +1,41 @@
+# uiux: written by a free AI (gemini / gemini-3.5-flash) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
+desk = _h.desk
+
+duo('uxd169', 'app_owner', 'A', 'office', 'യുഐയും യുഎക്സും\nഎങ്ങനെ തിരിച്ചറിയാം?', [('A', 'wide', 'രാഹുലേ, മൊബൈൽ ആപ്പ് നിർമ്മിക്കുമ്പോൾ യുഐ യുഎക്സ് എന്ന് കേൾക്കാറുണ്ട്. രണ്ടും ഒന്നാണോ?'), ('V', 'V', 'നേഹേ, അല്ല, യുഐ എന്നാൽ ആപ്പിലെ സ്ക്രീനുകളും നിറങ്ങളും ബട്ടണുകളും എങ്ങനെ കാണപ്പെടുന്നു എന്നതാണ്.'), ('A', 'A', 'അപ്പോൾ യുഎക്സ് എന്ന് പറയുന്നത് എന്താണ്?'), ('V', 'wide', 'യുഎക്സ് എന്നാൽ ഉപഭോക്താവിന് കാര്യങ്ങൾ എളുപ്പത്തിൽ ചെയ്തു തീർക്കാൻ സാധിക്കുന്ന അനുഭവമാണ്.'), ('V', 'V', 'കാണാൻ ഭംഗിയുള്ള സ്ക്രീൻ ഉണ്ടെങ്കിലും ബട്ടൺ എവിടെയാണെന്ന് മനസ്സിലായില്ലെങ്കിൽ ഉപയോഗം ബുദ്ധിമുട്ടാകും.'), ('A', 'wide', 'മനസ്സിലായി, കാഴ്ചയും ഉപയോഗവും ഒരുപോലെ പ്രധാനമാണ്.')],
+ 'കാഴ്ച മാത്രമല്ല\nഉപയോഗവും പ്രധാനമാണ്', topics.CTAS['uiux'][0], theme='faq',
+ cap_ml='മൊബൈൽ ആപ്പ് അല്ലെങ്കിൽ വെബ്സൈറ്റ് ചെയ്യുമ്പോൾ യുഐയും യുഎക്സും തമ്മിലുള്ള വ്യത്യാസം അറിയേണ്ടതുണ്ട്. സ്ക്രീൻ കാഴ്ചയും എളുപ്പമുള്ള ഉപയോഗവും ഒരുപോലെ പ്രധാനം. നിങ്ങളുടെ അഭിപ്രായം എന്താണ്?',
+ cap_en='Understanding the difference between UI and UX is essential when building mobile apps or websites. Clear visual layout combined with smooth usability makes a project successful. What are your thoughts?',
+ cap_mg='Mobile app allengil website cheyyumpol UI-um UX-um thammilulla vyathyaasam ariyeandathundu. Screen kaazhchayum eluppamulla upayogavum oru pole pradhaanam. Ningalude abhipraayam enthaanu?')
+
+duo('uxd170', 'website_owner', 'A', 'teashop', 'നല്ല ഡിസൈന്\nനിറം മാത്രം പോരാ!', [('A', 'wide', 'വിഷ്ണൂ, വെബ്സൈറ്റ് ഡിസൈൻ ചെയ്യുമ്പോൾ നല്ല നിറങ്ങളും ചിത്രങ്ങളും കൊടുത്താൽ പോരേ?'), ('V', 'V', 'അനൂ, പോരാ, നിറങ്ങൾ കാഴ്ചയ്ക്ക് ഭംഗി തരുമെങ്കിലും ഉപയോഗിക്കാൻ എളുപ്പമായിരിക്കണം.'), ('A', 'A', 'വേറെന്തൊക്കെ കാര്യങ്ങളാണ് ശ്രദ്ധിക്കേണ്ടത്?'), ('V', 'wide', 'ചെറിയ ഫോണുകളിലും ടെക്സ്റ്റുകൾ വ്യക്തമായി വായിക്കാൻ കഴിയണം.'), ('V', 'V', 'വേഗത്തിൽ ഓഡർ ചെയ്യാനും വിവരങ്ങൾ കണ്ടെത്താനും കുറഞ്ഞ സ്റ്റെപ്പുകൾ മാത്രമേ ഉണ്ടാകാവൂ.'), ('A', 'wide', 'ഇതൊക്കെ ശ്രദ്ധിച്ചാൽ കസ്റ്റമർക്ക് കാര്യങ്ങൾ എളുപ്പമാകും.')],
+ 'എളുപ്പമുള്ള വഴിയാണ്\nമികച്ച ഡിസൈൻ', topics.CTAS['uiux'][0], theme='crm',
+ cap_ml='മികച്ച വെബ്സൈറ്റ് ഡിസൈൻ എന്നാൽ നിറങ്ങൾ മാത്രമല്ല, അത് ഉപയോഗിക്കാൻ എളുപ്പമുള്ളതായിരിക്കണം. ചെറിയ ഫോണുകളിലും വിവരങ്ങൾ വ്യക്തമായി വായിക്കാൻ സാധിക്കണം. വെബ്സൈറ്റ് ഉള്ളവർക്ക് ഉപകാരപ്പെടുമോ?',
+ cap_en='Great website design is more than just good colors; it must be easy to navigate. Clear fonts and minimal steps help users complete actions faster. Would this help website owners?',
+ cap_mg='Mikacha website design ennaal nirangal maathramalla, athu upayogikkaan eluppamullathaayirikkanam. Cheriya phonukalilum vivarangal vyakthamayi vaayikkaan saadhikkanam. Website ullavarkku upakaarappadumo?')
+
+duo('uxd171', 'product_team', 'B', 'cafe', 'ബിൽഡിംഗിന് മുൻപ്\nടെസ്റ്റിംഗ് വേണമെന്ന് പറയുമ്പോൾ!', [('A', 'wide', 'റോഷാ, ആപ്പ് കോഡിംഗ് തുടങ്ങും മുൻപ് ഫിഗ്മയിൽ പ്രോട്ടോടൈപ്പ് ചെയ്യുന്നത് എന്തിനാണ്?'), ('V', 'V', 'ആൽവിനേ, സ്ക്രീനുകളുടെ പ്രവർത്തനം കോഡ് ചെയ്യുന്നതിന് മുൻപ് തന്നെ ക്ലിക്ക് ചെയ്ത് നോക്കാൻ ഇതാണ് വഴി.'), ('A', 'A', 'അത് കാരണം എന്തെങ്കിലും നേട്ടമുണ്ടോ?'), ('V', 'wide', 'പിന്നീട് കോഡിംഗിൽ മാറ്റങ്ങൾ വരുത്തുന്നതിനേക്കാൾ മുൻകൂട്ടി സ്ക്രീൻ ഡിസൈനിൽ മാറ്റങ്ങൾ വരുത്തുന്നത് എളുപ്പമാണ്.'), ('V', 'V', 'സമയവും അധ്വാനവും വലിയ അളവിൽ ലാഭിക്കാൻ പ്രോട്ടോടൈപ്പിംഗ് സഹായിക്കും.'), ('A', 'wide', 'എന്നാൽ കോഡിംഗിന് മുൻപ് പ്രോട്ടോടൈപ്പ് ചെയ്യുന്നതാണ് ബുദ്ധി.')],
+ 'കോഡിംഗിന് മുൻപ്\nഡിസൈൻ പരിശോധിച്ച് ഉറപ്പാക്കൂ', topics.CTAS['uiux'][0], theme='new',
+ cap_ml='മൊബൈൽ ആപ്പ് വികസനത്തിൽ കോഡിംഗ് തുടങ്ങുന്നതിന് മുൻപ് ഫിഗ്മ പോലെ ക്ലിക്കബിൾ പ്രോട്ടോടൈപ്പുകൾ ചെയ്ത് നോക്കുന്നത് പ്രയോജനപ്പെടും. ഡിസൈൻ മാറ്റങ്ങൾ വരുത്താൻ ഇത് സഹായിക്കും. ടീമുകൾക്ക് ഉപകാരപ്പെടില്ലേ?',
+ cap_en='Testing clickable prototypes in tools like Figma before actual coding saves time and makes revisions easier. It clarifies user flows before writing software code. Is your team doing this?',
+ cap_mg='Mobile app vikaasanathil coding thudangunnathinu munpu Figma pole clickable prototypukal cheythu nokkunnathu prayojanappadum. Design maattangal varuthaan ithu sahaayikkum. Teamukalkku upakaarappadille?')
+
+duo('uxd172', 'nri_business', 'B', 'gulfoffice', 'പുതിയ ബിസിനസ്സ്\nതുടങ്ങുന്നവർ ഡിസൈനിൽ ശ്രദ്ധിക്കാൻ', [('A', 'wide', 'ആസിഫേ, നാട്ടിൽ പുതിയ ബിസിനസ്സ് വെബ്സൈറ്റ് തുടങ്ങുമ്പോൾ ഡിസൈനിൽ എന്ത് ശ്രദ്ധിക്കണം?'), ('V', 'V', 'ഷഹാനേ, പ്രായമായവർക്കും സാധാരണക്കാർക്കും എളുപ്പത്തിൽ ഉപയോഗിക്കാൻ കഴിയുന്ന ലളിതമായ ലേഔട്ട് ആയിരിക്കണം.'), ('A', 'A', 'ഫോൺ ചെറുതാണെങ്കിലും സാരമില്ലേ?'), ('V', 'wide', 'ചെറിയ ഫോൺ സ്ക്രീനുകളിലും ബട്ടണുകൾ വ്യക്തമായി കാണാനും അമർത്താനും സാധിക്കണം.'), ('V', 'V', 'വ്യക്തമായ വിവരങ്ങളും കുറഞ്ഞ സ്റ്റെപ്പുകളും ഉള്ള ഡിസൈനാണ് ആളുകൾക്ക് ഇഷ്ടപ്പെടുക.'), ('A', 'wide', 'ഗൾഫിലിരുന്ന് ബിസിനസ്സ് പ്ലാൻ ചെയ്യുന്ന എന്റെ കൂട്ടുകാരന് ഇത് അയച്ചുകൊടുക്കാം.')],
+ 'ഗൾഫിലെ പ്രവാസി സുഹൃത്തിന്\nഈ അറിവ് ഷെയർ ചെയ്യൂ', topics.CTAS['uiux'][0], theme='crm',
+ cap_ml='കേരളത്തിൽ പുതിയ ഓൺലൈൻ ഷോപ്പ് അല്ലെങ്കിൽ ബിസിനസ്സ് വെബ്സൈറ്റ് തുടങ്ങുന്നവർക്ക് എളുപ്പമുള്ള ഡിസൈൻ നിർബന്ധമാണ്. കൂടുതൽ വിശദാംശങ്ങൾക്ക് ഈ റീൽ നിങ്ങളുടെ സുഹൃത്തിന് അയക്കൂ.',
+ cap_en='Starting an online business website requires an easy design that works smoothly across small phones and for older users. Send this to a friend starting a shop.',
+ cap_mg='Keralathil puthiya online shop allengil business website thudangunnavarkku eluppamulla design nirbandhamaanu. Kooduthal vishadhaamshangalukaayi ee reel ningalude suhruthinnu ayakkoolle.')
+
+duo('uxd173', 'startup_founder', 'A', 'hotellobby', 'ആർക്കും എളുപ്പത്തിൽ\nഉപയോഗിക്കാവുന്ന ആപ്പ് ഡിസൈൻ', [('A', 'wide', 'ജെയ്സൺ, ഏത് തരം ഉപഭോക്താക്കൾക്കും എളുപ്പത്തിൽ ഉപയോഗിക്കാൻ പറ്റുന്ന ഡിസൈൻ എങ്ങനെ ഉറപ്പാക്കാം?'), ('V', 'V', 'നീതൂ, വായിക്കാൻ കഴിയുന്ന ഫോണ്ട് വലുപ്പവും കൃത്യമായ ബട്ടണുകളും സ്ക്രീനിൽ നൽകണം.'), ('A', 'A', 'വേറെന്തൊക്കെ കാര്യങ്ങൾ ചെയ്യണം?'), ('V', 'wide', 'ഓരോ പേജിലും അടുത്തതായി എന്താണ് ചെയ്യേണ്ടതെന്ന് ഉപഭോക്താവിന് വ്യക്തമായി മനസ്സിലാകണം.'), ('V', 'V', 'കൺഫ്യൂഷൻ ഇല്ലാത്ത ലേഔട്ട് ഉണ്ടായാൽ മുതിർന്നവർക്കും ആപ്പ് ഉപയോഗിക്കാൻ സാധിക്കും.'), ('A', 'wide', 'ലളിതമായ വഴി തന്നെയാണ് എപ്പോഴും നല്ലത്.')],
+ 'എല്ലാ ഉപഭോക്താക്കൾക്കും\nഎളുപ്പമാകുന്ന ഡിസൈൻ കൊടുക്കൂ', topics.CTAS['uiux'][0], theme='faq',
+ cap_ml='ടെക്നോളജി അധികം അറിയാത്ത മുതിർന്ന ആളുകൾക്കും ഉപയോഗിക്കാൻ കഴിയുന്ന രീതിയിൽ ഇൻസ്റ്റഗ്രാം പേജും ആപ്പും വെബ്സൈറ്റും ലളിതമായി ഡിസൈൻ ചെയ്യണം. എല്ലാവർക്കും ഇത് പ്രയോജനപ്പെടില്ലേ?',
+ cap_en='Designing digital products that can be easily navigated by older or non-tech-savvy users requires clear layouts and visible action buttons. Do you focus on ease of use?',
+ cap_mg='Technology adhikam ariyaatha muthirnna aalukalkkum upayogikkaan kazhiyunna reethiyil Instagram paajum appum websaitum lalithamaayi design cheyyanam. Ellaavarkkum ithu prayojanappadille?')
+
+duo('uxd174', 'website_owner', 'B', 'canteen', 'വെബ്സൈറ്റ് ഡിസൈനിൽ\nഈ 3 പിഴവുകൾ വരരുത്', [('A', 'wide', 'അമലേ, ഓൺലൈൻ ഷോപ്പ് വെബ്സൈറ്റ് ഉണ്ടാക്കുമ്പോൾ ഒഴിവാക്കേണ്ട ഡിസൈൻ അബദ്ധങ്ങൾ എന്തൊക്കെയാണ്?'), ('V', 'V', 'ആതിരേ, വലിയ വിവരങ്ങൾ വായിക്കാൻ ബുദ്ധിമുട്ടുള്ള ചെറിയ ഫോണ്ടുകളിൽ നൽകരുത്.'), ('A', 'A', 'രണ്ടാമത്തെ കാര്യം എന്താണ്?'), ('V', 'wide', 'സ്ക്രീനിലെ പ്രധാന ബട്ടണുകൾ കാണാത്ത രീതിയിൽ ഒളിപ്പിച്ചു വെക്കരുത്.'), ('V', 'V', 'ഓഡർ പൂർത്തിയാക്കാൻ ഒരുപാട് പേജുകളിലൂടെ കസ്റ്റമറെ വഴിതിരിച്ചു വിടരുത്.'), ('A', 'wide', 'ഇത്തരം തെറ്റുകൾ തിരുത്തിയാൽ വെബ്സൈറ്റ് നന്നായി പ്രവർത്തിക്കും.')],
+ 'ലളിതമായ വഴികൾ\nനല്ല ഉപഭോക്തൃ അനുഭവം തരും', topics.CTAS['uiux'][0], theme='crm',
+ cap_ml='വെബ്സൈറ്റ് ഡിസൈൻ ചെയ്യുമ്പോൾ ഫോണ്ട് വലുപ്പവും ബട്ടണുകളുടെ സ്ഥാനവും വളരെ പ്രധാനമാണ്. ആവശ്യമില്ലാത്ത പേജ് സ്റ്റെപ്പുകൾ ഒഴിവാക്കുന്നത് എളുപ്പമുള്ള അനുഭവമുണ്ടാക്കും. നിങ്ങളുടെ ചോദ്യങ്ങൾ പങ്കുവെക്കൂ?',
+ cap_en='Avoiding tiny fonts, hidden action buttons, and unnecessary extra steps improves website design usability. Simple steps encourage user interactions. What questions do you have?',
+ cap_mg='Website design cheyyumpol font valuppavum button-kalude sthaanavum valare pradhaanamaanu. Aavashyamillaatha page steppukal ozhivakkunnathu eluppamulla anubhavamundaakkum. Ningalude chodyangal pankaveykkoolle?')
