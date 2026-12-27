@@ -4,8 +4,8 @@
  "behind": [
   "shop",
   "insta",
-  "pwa",
   "app",
+  "pwa",
   "soft",
   "uiux",
   "fix",
@@ -32,6 +32,6 @@
  "focus_today": [
   "shop",
   "insta",
-  "pwa"
+  "app"
  ]
 }
