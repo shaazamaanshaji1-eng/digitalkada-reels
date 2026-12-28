@@ -3,15 +3,15 @@
  "pace": 8,
  "behind": [
   "shop",
+  "app",
+  "crm",
   "insta",
   "pwa",
-  "app",
   "soft",
   "uiux",
   "fix",
   "book",
   "aic",
-  "crm",
   "qr",
   "care"
  ],
@@ -28,5 +28,10 @@
   "crm": 0,
   "qr": 0,
   "care": 0
- }
+ },
+ "focus_today": [
+  "shop",
+  "app",
+  "crm"
+ ]
 }
